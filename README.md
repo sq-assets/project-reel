@@ -131,5 +131,5 @@ The effect steps aside in the editor so you can edit the section as normal.
 - `data-image-glow="#E8A6D6"` + `data-image-glow-size="25"` glow round the image on hover
 - `data-info="hover"` shows the intro under the image on hover; `data-more="off"` hides the View project link
 - Intro text: the post's excerpt, or type it in the Code Block: `<p data-for="about bea">Your words</p>`
-- Intro look: `data-excerpt-font` (any Google font or your site font), `data-excerpt-size`, `data-excerpt-color`, `data-excerpt-weight`
+- Intro look: `data-excerpt-style="p1"` (or p2 / p3) copies your site paragraph style; `data-excerpt-width="420"` lets it run wider than the image; `data-excerpt-case="uppercase"`; `data-excerpt-font`, `data-excerpt-size`, `data-excerpt-color`, `data-excerpt-weight` override
 - `data-feature="meet bea"` that image always shows at full height (comma-separate for more); `data-feature-ratio="3/4"` sets its shape; `data-feature-size="1.5"` makes it that many times taller than the others

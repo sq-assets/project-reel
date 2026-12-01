@@ -78,7 +78,12 @@ document.querySelectorAll('.reel').forEach(async row=>{
   /* pink glow round the image on hover, and the intro text's look */
   if(ds.imageGlow&&ds.imageGlow!=='off')sec.style.setProperty('--rl-img-glow',ds.imageGlow);if(ds.imageGlowSize)sec.style.setProperty('--rl-img-glow-size',num(ds.imageGlowSize,25)+'px');
   {const xf=(ds.excerptFont||'').replace(/["']/g,'').trim();if(xf){sec.style.setProperty('--rl-ex-font','"'+xf+'", var(--body-font-font-family,sans-serif)');if(!document.fonts.check('16px "'+xf+'"')){const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+xf.replace(/ /g,'+')+':ital,wght@0,300..800;1,300..800&display=swap';document.head.append(l)}}
-   [['excerptSize','--rl-xs'],['excerptColor','--rl-ex-color'],['excerptWeight','--rl-ex-w']].forEach(([k,v])=>{if(ds[k])sec.style.setProperty(v,ds[k])})}
+   /* data-excerpt-style="p1" / "p2" / "p3": copy that paragraph style from the site's own settings */
+   {const st={p1:'sqsrte-large',p2:'',p3:'sqsrte-small'}[(ds.excerptStyle||'').toLowerCase()];if(st!=null){const box=document.createElement('div');box.className='sqs-html-content';box.style.cssText='position:absolute;visibility:hidden;pointer-events:none';const q=document.createElement('p');q.className=st;q.textContent='x';box.append(q);sec.append(box);const c=getComputedStyle(q);
+     sec.style.setProperty('--rl-ex-font',c.fontFamily);sec.style.setProperty('--rl-xs',c.fontSize);sec.style.setProperty('--rl-ex-lh',c.lineHeight);sec.style.setProperty('--rl-ex-ls',c.letterSpacing);sec.style.setProperty('--rl-ex-w',c.fontWeight);box.remove()}}
+   if(ds.excerptWidth)sec.style.setProperty('--rl-ex-width',/^[\d.]+$/.test(ds.excerptWidth)?ds.excerptWidth+'px':ds.excerptWidth);
+   if(ds.excerptCase)sec.style.setProperty('--rl-ex-case',ds.excerptCase);
+[['excerptSize','--rl-xs'],['excerptColor','--rl-ex-color'],['excerptWeight','--rl-ex-w']].forEach(([k,v])=>{if(ds[k])sec.style.setProperty(v,ds[k])})}
   const LMAP={};(ds.links||'').split(',').forEach(p=>{const k=p.indexOf('=');if(k>0)LMAP[p.slice(0,k).trim().toLowerCase()]=p.slice(k+1).trim()});
   const cards=items.map((it,i)=>{
     const el=document.createElement('article');el.className='rl-item';

@@ -18,7 +18,8 @@ a.rl-frame{cursor:pointer}
 .rl-info{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1),opacity .3s ease}
 .rl-info>div{overflow:hidden;min-height:0}
 .rl-item.on .rl-info,.rl-always .rl-info{grid-template-rows:1fr;opacity:1}
-.rl-ex{margin:10px 0 0!important;font-size:var(--rl-xs,.9rem)!important;line-height:1.5!important;letter-spacing:0!important;font-family:var(--rl-ex-font,inherit)!important;font-weight:var(--rl-ex-w,inherit)!important;color:var(--rl-ex-color,inherit)!important;text-transform:none!important}
+.rl-ex{margin:10px 0 0!important;font-size:var(--rl-xs,.9rem)!important;line-height:var(--rl-ex-lh,1.5)!important;letter-spacing:var(--rl-ex-ls,0)!important;font-family:var(--rl-ex-font,inherit)!important;font-weight:var(--rl-ex-w,inherit)!important;color:var(--rl-ex-color,inherit)!important;text-transform:var(--rl-ex-case,none)!important}
+.rl-info{width:var(--rl-ex-width,auto)}
 .rl-tags{margin:10px 0 0!important;font-size:.68rem!important;letter-spacing:.12em!important;text-transform:uppercase;opacity:.55}
 .rl-more{display:inline-block;margin:12px 0 2px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none!important;color:var(--rl-accent,inherit)!important;border-bottom:1px solid currentColor;padding-bottom:2px}
 /* phones / touch: a swipeable row, info always open */
