@@ -68,4 +68,3 @@ body.sqs-edit-mode-active .fe-block .reel:before{content:'PROJECT REEL';position
 /* data-image-glow: soft glow round the image on hover */
 .rl-frame{transition:box-shadow .4s ease}
 .rl-item.on .rl-frame,.rl-frame:hover{box-shadow:0 0 var(--rl-img-glow-size,25px) calc(var(--rl-img-glow-size,25px)*.3) var(--rl-img-glow,transparent),0 0 calc(var(--rl-img-glow-size,25px)*.35) var(--rl-img-glow,transparent)}
-.rl-layer.rl-inblock{clip-path:inset(-200vh -100vw -200vh -100vw)}
