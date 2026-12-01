@@ -1,0 +1,32 @@
+/* Project Reel arrival: a page opened from the reel starts with the clicked photo full screen, which shrinks to one half while the first section glides up beside it. Settings on the script tag: data-pages, data-side, data-radius, data-gap, data-back-text, data-back-bg. */
+(()=>{const CSS=".sh-sec{position:relative}\n.sh-stick{position:absolute;inset:0;z-index:1;pointer-events:none}\n.sh-pin{position:sticky;top:0;height:100vh;overflow:visible}\n.sh-img{position:absolute;overflow:hidden;will-change:left,top,width,height}\n.sh-img img{display:block;width:100%;height:100%;object-fit:cover}\n.sh-sec>.content-wrapper{position:relative;z-index:2;padding-top:100vh!important}\n@media(min-width:768px){.sh-sec.sh-left>.content-wrapper{margin-left:50%!important;width:50%!important;max-width:50%!important}.sh-sec.sh-right>.content-wrapper{width:50%!important;max-width:50%!important}}\n@media(max-width:767px){.sh-sec>.content-wrapper{padding-top:calc(75vh + 20px)!important}.sh-sec .sh-pin{position:relative;height:75vh}}\n.sh-solo{position:relative;height:200vh}\n.sh-solo .sh-stick{position:absolute;inset:0}\n.sh-back{position:fixed;z-index:9999;top:var(--sh-top,90px);left:max(3vw,16px);padding:10px 18px;border:1px solid currentColor;border-radius:300px;background:var(--sh-back-bg,#E8A6D6);color:#383838;text-decoration:none;font-size:14px}\nbody.sqs-edit-mode-active .sh-stick,body.sqs-edit-mode-active .sh-back,body.sqs-edit-mode-active .sh-solo{display:none}\nbody.sqs-edit-mode-active .sh-sec>.content-wrapper{padding-top:revert!important;margin-left:revert!important;width:revert!important;max-width:revert!important}\n";
+(()=>{
+  const me=document.currentScript,ds=(me&&me.dataset)||{};
+  const PAGES=(ds.pages||'').split(',').map(p=>p.trim().replace(/\/$/,'')).filter(Boolean),SIDE=ds.side==='right'?'right':'left',R=parseFloat(ds.radius||30),GAP=parseFloat(ds.gap||24);
+  const st=document.createElement('style');st.textContent=CSS;document.head.append(st);
+  if(ds.backBg)document.documentElement.style.setProperty('--sh-back-bg',ds.backBg);
+  let arr=null;try{arr=JSON.parse(sessionStorage.getItem('rl-arrive')||'null')}catch(e){}
+  const path=location.pathname.replace(/\/$/,'')||'/';
+  if(!arr||!arr.src||arr.url.replace(/\/$/,'')!==path||Date.now()-arr.t>20000||(PAGES.length&&!PAGES.includes(path)))return;
+  const first=document.querySelector('main .page-section');if(!first)return;
+  /* a first section that already pins (scroll-scrawl etc.) gets the photo in its own space above it */
+  const wrapped=first.parentElement&&/scene|pin/i.test(first.parentElement.className)||getComputedStyle(first).position==='sticky';
+  const stick=document.createElement('div');stick.className='sh-stick';const pin=document.createElement('div');pin.className='sh-pin';const box=document.createElement('div');box.className='sh-img';
+  const im=new Image();im.src=arr.src;im.alt='';box.append(im);pin.append(box);stick.append(pin);
+  let host;
+  if(wrapped){host=document.createElement('div');host.className='sh-solo';host.append(stick);const top=first.parentElement.matches('main,article,.sections,[class*=page-region]')?first:first.parentElement;top.before(host)}
+  else{host=first;first.classList.add('sh-sec','sh-'+SIDE);first.prepend(stick)}
+  const hd=document.querySelector('#header');
+  const b=document.createElement('a');b.className='sh-back';b.href='/';b.textContent='← Back';b.addEventListener('click',e=>{e.preventDefault();history.back()});document.body.append(b);
+  const t=()=>document.documentElement.style.setProperty('--sh-top',((hd?hd.getBoundingClientRect().bottom:0)+16)+'px');t();addEventListener('resize',t);
+  const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+  const paint=()=>{const W=innerWidth,H=innerHeight,top=(hd?hd.getBoundingClientRect().bottom:0)+GAP;
+    if(W<768&&!wrapped){box.style.cssText='left:0;top:0;width:100%;height:100%;border-radius:0';return}
+    const span=wrapped?host.offsetHeight-H:H,p=ease(Math.min(1,Math.max(0,-host.getBoundingClientRect().top/span)));
+    let L1,T1,W1,H1;
+    if(wrapped){H1=Math.min(H-top-GAP,H*.7);W1=Math.min(W-GAP*2,H1*.75);L1=(W-W1)/2;T1=top+(H-top-GAP-H1)/2}
+    else{W1=W/2-GAP*1.5;H1=H-top-GAP;L1=SIDE==='left'?GAP:W/2+GAP/2;T1=top}
+    box.style.left=(L1*p)+'px';box.style.top=(T1*p)+'px';box.style.width=(W+(W1-W)*p)+'px';box.style.height=(H+(H1-H)*p)+'px';box.style.borderRadius=(R*p)+'px'};
+  let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;paint()})},{passive:true});addEventListener('resize',paint);paint();
+})();
+})();

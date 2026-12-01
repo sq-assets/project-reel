@@ -133,3 +133,7 @@ The effect steps aside in the editor so you can edit the section as normal.
 - Intro text: the post's excerpt, or type it in the Code Block: `<p data-for="about bea">Your words</p>`
 - Intro look: `data-excerpt-style="p1"` (or p2 / p3) copies your site paragraph style; `data-excerpt-width="420"` lets it run wider than the image; `data-excerpt-case="uppercase"`; `data-excerpt-font`, `data-excerpt-size`, `data-excerpt-color`, `data-excerpt-weight` override
 - `data-feature="meet bea"` that image always shows at full height (comma-separate for more); `data-feature-ratio="3/4"` sets its shape; `data-feature-size="1.5"` makes it that many times taller than the others
+
+### Arrival on normal pages (arrive.js)
+Footer: `<script src=".../project-reel@VERSION/arrive.js" data-pages="/about,/contact"></script>`
+When someone clicks a reel image that links to one of those pages, the page opens with that photo full screen, which shrinks into the left half (data-side="right" for right) while the first section glides up beside it. If the first section already pins (e.g. scroll-scrawl), the photo gets its own space above it instead. Visiting the page any other way shows it as normal. Also: data-radius, data-gap, data-back-text, data-back-bg.
