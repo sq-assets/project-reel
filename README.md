@@ -122,3 +122,6 @@ A blog, one post per project:
 | `data-mobile-break` | Screen width below which the phone layout is used (default 768) |
 
 The effect steps aside in the editor so you can edit the section as normal.
+
+### Linking an image to a normal page
+`data-links="about bea=/about, the studio=/studio"` sends the image with that title (not case-sensitive) to any page you choose instead of its portfolio page. The grow / heart opening still plays, and a page with the split hero picks the photo up on arrival.
