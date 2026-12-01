@@ -56,3 +56,7 @@ body.sqs-edit-mode-active .fe-block .reel:before{content:'PROJECT REEL';position
 .rl-frame:hover .rl-heart,.rl-frame:focus-visible .rl-heart{opacity:1;transform:translate(-50%,-50%) scale(1)}
 @media (hover:none){.rl-heart{display:none}}
 @media (prefers-reduced-motion:reduce){.rl-heart{transition:opacity .2s}}
+
+/* data-open="heart": full-screen photo seen through a growing heart */
+.rl-hgrow{position:fixed;inset:0;z-index:100000;pointer-events:none}
+.rl-hgrow img{display:block;width:100%;height:100%;object-fit:cover}
