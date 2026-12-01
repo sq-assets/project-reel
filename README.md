@@ -125,3 +125,10 @@ The effect steps aside in the editor so you can edit the section as normal.
 
 ### Linking an image to a normal page
 `data-links="about bea=/about, the studio=/studio"` sends the image with that title (not case-sensitive) to any page you choose instead of its portfolio page. The grow / heart opening still plays, and a page with the split hero picks the photo up on arrival.
+
+### Hover look
+- `data-hover="heart"` heart on hover: `data-heart-text="open"`, `data-heart-size="120px"`, `data-heart-color`, `data-heart-text-color`, `data-heart-glow` + `data-heart-glow-size="25"`
+- `data-image-glow="#E8A6D6"` + `data-image-glow-size="25"` glow round the image on hover
+- `data-info="hover"` shows the intro under the image on hover; `data-more="off"` hides the View project link
+- Intro text: the post's excerpt, or type it in the Code Block: `<p data-for="about bea">Your words</p>`
+- Intro look: `data-excerpt-font` (any Google font or your site font), `data-excerpt-size`, `data-excerpt-color`, `data-excerpt-weight`

@@ -18,7 +18,7 @@ a.rl-frame{cursor:pointer}
 .rl-info{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1),opacity .3s ease}
 .rl-info>div{overflow:hidden;min-height:0}
 .rl-item.on .rl-info,.rl-always .rl-info{grid-template-rows:1fr;opacity:1}
-.rl-ex{margin:10px 0 0!important;font-size:var(--rl-xs,.9rem)!important;line-height:1.5!important;letter-spacing:0!important}
+.rl-ex{margin:10px 0 0!important;font-size:var(--rl-xs,.9rem)!important;line-height:1.5!important;letter-spacing:0!important;font-family:var(--rl-ex-font,inherit)!important;font-weight:var(--rl-ex-w,inherit)!important;color:var(--rl-ex-color,inherit)!important;text-transform:none!important}
 .rl-tags{margin:10px 0 0!important;font-size:.68rem!important;letter-spacing:.12em!important;text-transform:uppercase;opacity:.55}
 .rl-more{display:inline-block;margin:12px 0 2px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none!important;color:var(--rl-accent,inherit)!important;border-bottom:1px solid currentColor;padding-bottom:2px}
 /* phones / touch: a swipeable row, info always open */
@@ -63,3 +63,7 @@ body.sqs-edit-mode-active .fe-block .reel:before{content:'PROJECT REEL';position
 .rl-hglow{position:fixed;z-index:2147483001;pointer-events:none}
 .rl-hglow svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 var(--gs,25px) var(--g,#ED6A5E)) drop-shadow(0 0 calc(var(--gs,25px)*.4) var(--g,#ED6A5E))}
 .rl-hglow path{fill:none;stroke:var(--g,#ED6A5E);stroke-width:1.5;vector-effect:non-scaling-stroke}
+
+/* data-image-glow: soft glow round the image on hover */
+.rl-frame{transition:box-shadow .4s ease}
+.rl-item.on .rl-frame,.rl-frame:hover{box-shadow:0 0 var(--rl-img-glow-size,25px) var(--rl-img-glow,transparent)}
