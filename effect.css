@@ -60,3 +60,6 @@ body.sqs-edit-mode-active .fe-block .reel:before{content:'PROJECT REEL';position
 /* data-open="heart": full-screen photo seen through a growing heart */
 .rl-hgrow{position:fixed;inset:0;z-index:2147483000;pointer-events:none}
 .rl-hgrow img{display:block;width:100%;height:100%;object-fit:cover}
+.rl-hglow{position:fixed;z-index:2147483001;pointer-events:none}
+.rl-hglow svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 var(--gs,25px) var(--g,#ED6A5E)) drop-shadow(0 0 calc(var(--gs,25px)*.4) var(--g,#ED6A5E))}
+.rl-hglow path{fill:none;stroke:var(--g,#ED6A5E);stroke-width:1.5;vector-effect:non-scaling-stroke}
