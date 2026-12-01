@@ -132,3 +132,4 @@ The effect steps aside in the editor so you can edit the section as normal.
 - `data-info="hover"` shows the intro under the image on hover; `data-more="off"` hides the View project link
 - Intro text: the post's excerpt, or type it in the Code Block: `<p data-for="about bea">Your words</p>`
 - Intro look: `data-excerpt-font` (any Google font or your site font), `data-excerpt-size`, `data-excerpt-color`, `data-excerpt-weight`
+- `data-feature="meet bea"` that image always shows at full height (comma-separate for more); `data-feature-ratio="3/4"` sets its shape
