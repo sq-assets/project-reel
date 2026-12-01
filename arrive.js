@@ -15,7 +15,7 @@
   const im=new Image();im.src=arr.src;im.alt='';box.append(im);pin.append(box);stick.append(pin);
   let host;
   if(wrapped){host=document.createElement('div');host.className='sh-solo';host.append(stick);const top=first.parentElement.matches('main,article,.sections,[class*=page-region]')?first:first.parentElement;top.before(host)}
-  else{host=first;first.classList.add('sh-sec','sh-'+SIDE);first.prepend(stick)}
+  else{host=first;first.classList.add('sh-sec');if(ds.shift==='on')first.classList.add('sh-'+SIDE);first.prepend(stick)}
   const hd=document.querySelector('#header');
   const b=document.createElement('a');b.className='sh-back';b.href='/';b.textContent='← Back';b.addEventListener('click',e=>{e.preventDefault();history.back()});document.body.append(b);
   const t=()=>document.documentElement.style.setProperty('--sh-top',((hd?hd.getBoundingClientRect().bottom:0)+16)+'px');t();addEventListener('resize',t);
