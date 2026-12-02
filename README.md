@@ -146,3 +146,4 @@ When someone clicks a reel image that links to one of those pages, the page open
 - `data-keep="on"` (desktop) holds the sections above the reel in place with it until the images finish, like `data-mobile-keep`
 - `data-mobile-nudge="-20"` moves the phone strip up (negative) or down by that many px from the Code Block's position
 - `data-position="bottom"` puts the strip at the bottom of the first screen on desktop and phones (`data-bottom="24"` gap). With `data-keep` / `data-mobile-keep` the sections above stay put until the images finish. Photos only shrink if they can't fit.
+- `data-heart-text-size="10px"` sets the size of the word in the heart (otherwise it scales with the heart)
