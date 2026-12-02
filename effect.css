@@ -84,3 +84,10 @@ body:not(.sqs-edit-mode-active) .rl-phone.rl-solo>.content-wrapper{visibility:hi
 /* phones can't hover: the image in the middle shows its heart */
 @media (hover:none){.rl-phone .rl-item.on .rl-heart{display:block;opacity:1;transform:translate(-50%,-50%) scale(1)}}
 .rl-phone .rl-item.on .rl-heart{opacity:1;transform:translate(-50%,-50%) scale(1)}
+/* data-heart-position: heart on a top corner of the image, half over the edge */
+.rl-item.rl-hc{position:relative}
+.rl-item.rl-hc>.rl-heart{top:0;z-index:6}
+.rl-hc-top-right .rl-item.rl-hc>.rl-heart{left:100%;transform:translate(-55%,-45%) scale(.4)}
+.rl-hc-top-left .rl-item.rl-hc>.rl-heart{left:0;transform:translate(-45%,-45%) scale(.4)}
+.rl-hc-top-right .rl-item.rl-hc.on>.rl-heart,.rl-hc-top-right .rl-item.rl-hc:hover>.rl-heart{opacity:1;display:block;transform:translate(-55%,-45%) scale(1)}
+.rl-hc-top-left .rl-item.rl-hc.on>.rl-heart,.rl-hc-top-left .rl-item.rl-hc:hover>.rl-heart{opacity:1;display:block;transform:translate(-45%,-45%) scale(1)}
