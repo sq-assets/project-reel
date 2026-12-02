@@ -110,12 +110,13 @@ document.querySelectorAll('.reel').forEach(async row=>{
     track.append(el);return el});
   /* hover: open one panel at a time, dim the rest */
   let openT=null;
-  const open=el=>{clearTimeout(openT);cards.forEach(c=>c.classList.toggle('on',c===el));layer.classList.toggle('rl-dim',!!el&&DIM!=null)};
+  const open=el=>{clearTimeout(openT);cards.forEach(c=>c.classList.toggle('on',c===el));layer.classList.toggle('rl-dim',!!el&&DIM!=null&&!ph)};
   cards.forEach(el=>{el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')open(el)});el.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')openT=setTimeout(()=>open(null),120)})});
   (FIT==='block'?host:sec).append(layer);if(sec.querySelectorAll('.fe-block').length<2)sec.classList.add('rl-solo');
   /* layout and scroll */
   let W=0,D=0,O=0,ST=null,len=0,cur=0,tgt=0,raf=null,mob=null;
   const scene=document.createElement('div');scene.className='rl-scene';
+  const stage=document.createElement('div');stage.className='rl-stage';let kept=[];
   const hb=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-bottom'))||0;
   const size=()=>{
     const frames=cards.map(c=>c.querySelector('.rl-frame'));
@@ -131,10 +132,11 @@ document.querySelectorAll('.reel').forEach(async row=>{
     if(ph&&TOPA){const g=num(ds.mobileTop,16),t=hdb()+g;track.style.top=t.toFixed(1)+'px';sec.style.setProperty('min-height',(t+mh+capH()+g)+'px','important');sec.style.setProperty('height',(t+mh+capH()+g)+'px','important')}
     else if(TOPA){sec.style.removeProperty('min-height');sec.style.removeProperty('height')}
     /* data-mobile-align="bottom": on phones the strip sits at the bottom of the screen from the moment the page opens, and stays there while it scrolls */
-    ST=null;if(ph&&BOT){const gB=num(ds.mobileBottom,24),need=mh+capH()+gB+16,docTop=(scene.isConnected?scene:sec).getBoundingClientRect().top+scrollY;
-      ST=Math.max(hb(),Math.min(docTop,innerHeight-need));const hgt=innerHeight-ST;
-      ['min-height','height'].forEach(k=>sec.style.setProperty(k,hgt+'px','important'));sec.style.setProperty('top',ST+'px','important');
-      track.style.top=Math.max(0,hgt-mh-capH()-gB).toFixed(1)+'px'}
+    ST=null;if(ph&&BOT){const gB=num(ds.mobileBottom,24),exH=INFO==='off'||off('mobileInfo')?0:Math.max(0,...cards.map(c=>{const x=c.querySelector('.rl-info>div');return x?x.scrollHeight+12:0})),need=mh+capH()+exH+gB+16,docTop=(scene.isConnected?scene:sec).getBoundingClientRect().top+scrollY;
+      const kept=stage.isConnected?stage.offsetHeight-sec.offsetHeight:0;
+      ST=stage.isConnected?docTop:Math.max(hb(),Math.min(docTop,innerHeight-need));const hgt=Math.max(need,innerHeight-(stage.isConnected?docTop+kept:ST));
+      ['min-height','height'].forEach(k=>sec.style.setProperty(k,hgt+'px','important'));if(stage.isConnected)sec.style.removeProperty('top');else sec.style.setProperty('top',ST+'px','important');
+      track.style.top=Math.max(0,hgt-mh-capH()-exH-gB).toFixed(1)+'px'}
     else if(BOT){['min-height','height','top'].forEach(k=>sec.style.removeProperty(k))}
     if(ph&&TOPA){}else if(ph&&BOT){}
     else if(phBlock()){const view=Math.min(sec.clientHeight,innerHeight-hb()),bt=host.getBoundingClientRect().top-sec.getBoundingClientRect().top;
@@ -145,17 +147,24 @@ document.querySelectorAll('.reel').forEach(async row=>{
     /* data-mobile-start="meet bea": on phones the strip starts with that image in the middle */
     O=0;if(ph&&ds.mobileStart){const k=ds.mobileStart.trim().toLowerCase(),c=cards.find(c=>(c.dataset.t||'')===k);if(c)O=clamp(c.offsetLeft+c.offsetWidth/2-W/2,0,D)}
     len=(D-O)/(innerHeight*num(ds.speed,1));
-    if(scene.isConnected)scene.style.height=(sec.getBoundingClientRect().height+innerHeight*len+innerHeight*num(ds.hold,.3))+'px';
+    if(scene.isConnected)scene.style.height=((stage.isConnected?stage:sec).getBoundingClientRect().height+innerHeight*len+innerHeight*num(ds.hold,.3))+'px';
     update();paint()};
-  const paint=()=>{if(mob)return;const p=len?clamp(cur/len):0;track.style.transform='translateX('+(-(O+(D-O)*p)).toFixed(1)+'px)'};
+  let mid=null;
+  const paint=()=>{if(mob)return;const p=len?clamp(cur/len):0;track.style.transform='translateX('+(-(O+(D-O)*p)).toFixed(1)+'px)';
+    /* phones: the image in the middle of the screen shows its intro */
+    if(ph&&INFO!=='off'&&!off('mobileInfo')){const cx=innerWidth/2;let best=null,bd=1e9;cards.forEach(c=>{const r=c.getBoundingClientRect();const d=Math.abs(r.left+r.width/2-cx);if(d<bd){bd=d;best=c}});if(best!==mid){mid=best;open(best)}}
+    else if(mid){mid=null;open(null)}};
   const tick=()=>{cur+=(tgt-cur)*SMOOTH;if(Math.abs(tgt-cur)<.0005)cur=tgt;paint();raf=cur!==tgt?requestAnimationFrame(tick):null};
   const update=()=>{if(mob||!scene.isConnected)return;tgt=clamp(((ST??hb())-scene.getBoundingClientRect().top)/innerHeight,0,len);if(!raf)raf=requestAnimationFrame(tick)};
   const mode=()=>{
     const edit=document.body.classList.contains('sqs-edit-mode-active');const sm=isMob(),m=sm&&!MSCROLL,p=sm&&MSCROLL;
     if(m!==mob||p!==ph){mob=m;ph=p;layer.classList.toggle('rl-inblock',FIT==='block'&&!m&&!p);(m||p||FIT==='section'?sec:host).append(layer);if(m||p){layer.style.left=layer.style.width=''}layer.classList.toggle('rl-phone',p);sec.classList.toggle('rl-phone',p);layer.classList.toggle('rl-mobile',m);sec.classList.toggle('rl-mobile',m);if(m){track.style.transform='';layer.classList.add('rl-always')}else if(INFO!=='always')layer.classList.remove('rl-always')}
-    const want=!edit&&!mob;
+    const want=!edit&&!mob,keep=want&&ph&&on('mobileKeep')&&(ds.mobileAlign||'').toLowerCase()==='bottom';
+    /* data-mobile-keep="on": on phones the sections above the reel stay put too, until the images finish */
+    if(!keep&&stage.isConnected){scene.before(...kept);scene.append(sec);stage.remove();kept=[]}
     if(!want&&scene.isConnected){scene.replaceWith(sec)}
     if(want&&!scene.isConnected){sec.before(scene);scene.append(sec)}
+    if(keep&&!stage.isConnected){kept=[];let n=scene.previousElementSibling;while(n&&n.matches('.page-section')){kept.unshift(n);n=n.previousElementSibling}if(kept.length){stage.append(...kept,sec);scene.append(stage)}}
     size()};
   if(mob===null)mode();
   new MutationObserver(mode).observe(document.body,{attributes:true,attributeFilter:['class']});
