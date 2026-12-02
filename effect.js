@@ -150,13 +150,15 @@ document.querySelectorAll('.reel').forEach(async row=>{
     else if(BOT){['min-height','height','top'].forEach(k=>sec.style.removeProperty(k))}
     if(ph&&TOPA){}else if(ph&&BOT){}
     else if(phBlock()){const view=Math.min(sec.clientHeight,innerHeight-hb()),bt=host.getBoundingClientRect().top-sec.getBoundingClientRect().top;
-      track.style.top=Math.max(0,bt).toFixed(1)+'px'}else track.style.top='';
+      track.style.top=Math.max(0,bt+num(ds.mobileNudge,0)).toFixed(1)+'px'}else track.style.top='';
     cards.forEach((c,i)=>{const h=c.feat?mh:mh/(HASF?FS:1)*(VARY?1-AMT*PAT[i%PAT.length]:1);
       frames[i].style.height=h.toFixed(1)+'px';c.style.width=(h*(c.ar||num(ds.fallbackRatio,.8))).toFixed(1)+'px';c.style.marginTop=((mh-h)*(AL??1)).toFixed(1)+'px'});
     W=layer.clientWidth;D=Math.max(0,track.scrollWidth-W);
     /* data-mobile-start="meet bea": on phones the strip starts with that image in the middle */
     O=0;if(ph&&ds.mobileStart){const k=ds.mobileStart.trim().toLowerCase(),c=cards.find(c=>(c.dataset.t||'')===k);if(c)O=clamp(c.offsetLeft+c.offsetWidth/2-W/2,0,D)}
     len=(D-O)/(innerHeight*num(ds.speed,1));
+    /* held stage: sticks at the top, or (if taller than the screen) with its bottom on the screen's bottom */
+    if(stage.isConnected){if(!(ph&&BOT))sec.style.setProperty('min-height','0px','important');const st=Math.min(0,innerHeight-stage.offsetHeight);stage.style.top=st+'px';if(ST==null)ST=st}else{stage.style.top='';if(!BOT)sec.style.removeProperty('min-height')}
     if(scene.isConnected)scene.style.height=((stage.isConnected?stage:sec).getBoundingClientRect().height+innerHeight*len+innerHeight*num(ds.hold,.3))+'px';
     update();paint()};
   let mid=null;
@@ -169,8 +171,8 @@ document.querySelectorAll('.reel').forEach(async row=>{
   const mode=()=>{
     const edit=document.body.classList.contains('sqs-edit-mode-active');const sm=isMob(),m=sm&&!MSCROLL,p=sm&&MSCROLL;
     if(m!==mob||p!==ph){mob=m;ph=p;layer.classList.toggle('rl-inblock',FIT==='block'&&!m&&!p);(m||p||FIT==='section'?sec:host).append(layer);if(m||p){layer.style.left=layer.style.width=''}layer.classList.toggle('rl-phone',p);sec.classList.toggle('rl-phone',p);layer.classList.toggle('rl-mobile',m);sec.classList.toggle('rl-mobile',m);if(m){track.style.transform='';layer.classList.add('rl-always')}else if(INFO!=='always')layer.classList.remove('rl-always')}
-    const want=!edit&&!mob,keep=want&&ph&&on('mobileKeep');
-    /* data-mobile-keep="on": on phones the sections above the reel stay put too, until the images finish */
+    const want=!edit&&!mob,keep=want&&(ph?on('mobileKeep'):on('keep'));
+    /* data-keep="on" (desktop) / data-mobile-keep="on" (phones): the sections above the reel stay put too, until the images finish */
     if(!keep&&stage.isConnected){scene.before(...kept);scene.append(sec);stage.remove();kept=[]}
     if(!want&&scene.isConnected){scene.replaceWith(sec)}
     if(want&&!scene.isConnected){sec.before(scene);scene.append(sec)}

@@ -143,3 +143,5 @@ When someone clicks a reel image that links to one of those pages, the page open
 - `data-images="one page website=/s/laptop.webp"` use an uploaded file for that title instead of the post thumbnail; thumbnails become stills on upload, files keep animated WebPs moving
 - Phones, simplest: leave out `data-mobile-align` and the strip sits exactly where the Code Block is in your mobile layout, at the block's height. `data-mobile-keep="on"` works with this too.
 - `data-heart-position="top-right"` (or top-left) puts the heart on that corner of the image, just over the edge
+- `data-keep="on"` (desktop) holds the sections above the reel in place with it until the images finish, like `data-mobile-keep`
+- `data-mobile-nudge="-20"` moves the phone strip up (negative) or down by that many px from the Code Block's position
