@@ -7,7 +7,11 @@
   if(ds.backBg)document.documentElement.style.setProperty('--sh-back-bg',ds.backBg);
   let arr=null;try{arr=JSON.parse(sessionStorage.getItem('rl-arrive')||'null')}catch(e){}
   const path=location.pathname.replace(/\/$/,'')||'/';
-  let fromReel=!!(arr&&arr.src&&arr.url.replace(/\/$/,'')===path&&Date.now()-arr.t<=20000&&(!PAGES.length||PAGES.includes(path)));
+  const reelHit=!!(arr&&arr.src&&arr.url.replace(/\/$/,'')===path&&Date.now()-arr.t<=20000);
+  let fromReel=reelHit&&(!PAGES.length||PAGES.includes(path));
+  /* came from the reel to a page that isn't in data-pages: the photo just fades away as the page opens */
+  if(reelHit&&!fromReel){const c=document.createElement('div');c.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;background:#F8F7F6 url("'+arr.src.replace(/"/g,'%22')+'") '+(arr.pos||'50% 50%')+'/cover no-repeat;transition:opacity .6s ease';document.documentElement.append(c);
+    const fade=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.opacity='0';setTimeout(()=>c.remove(),650)}));if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fade);else fade();return}
   /* data-always="/about=IMAGE URL, …": these pages always open with that photo, however people arrive (menu, links, typed in) */
   if(!fromReel){const AL={};(ds.always||'').split(',').forEach(x=>{const k=x.indexOf('=');if(k>0)AL[x.slice(0,k).trim().replace(/\/$/,'')||'/']=x.slice(k+1).trim()});if(!AL[path])return;arr={src:AL[path],pos:'50% 50%'}}
   /* show the photo full screen straight away (this file can sit in the Header), so the new page never flashes up without it */
