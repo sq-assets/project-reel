@@ -26,14 +26,16 @@ document.querySelectorAll('.reel').forEach(async row=>{
   const HEART="url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90'%3E%3Cpath d='M50 88C20 66 2 49 2 28 2 13 13 2 27 2c10 0 18 6 23 14C55 8 63 2 73 2c14 0 25 11 25 26 0 21-18 38-48 60z'/%3E%3C/svg%3E\")";
   const grow=(fr,im,it,url)=>{if(growing)return;growing=1;
     const r=fr.getBoundingClientRect(),big=IMGS[(it.title||'').trim().toLowerCase()]||it.assetUrl.split('?')[0]+'?format=2500w';
-    try{sessionStorage.setItem('rl-arrive',JSON.stringify({url:new URL(url,location.href).pathname,src:big,pos:im.style.objectPosition||'50% 50%',t:Date.now()}))}catch(e){}
+    /* data-heart-photo="meet bea" + data-heart-fill="#E8A6D6": only those titles show their photo in the heart; the rest open in a solid-colour heart */
+    const tl=(it.title||'').trim().toLowerCase(),PH=(ds.heartPhoto||'').split(',').map(x=>x.trim().toLowerCase()).filter(Boolean),FILL=HEARTOPEN&&PH.length&&!PH.includes(tl)?(ds.heartFill||'#E8A6D6'):'';
+    if(!FILL)try{sessionStorage.setItem('rl-arrive',JSON.stringify({url:new URL(url,location.href).pathname,src:big,pos:im.style.objectPosition||'50% 50%',t:Date.now()}))}catch(e){}
     /* data-open="heart": a heart-shaped window grows out from the middle of the image until it fills the screen */
     if(HEARTOPEN){const cx=r.left+r.width/2,cy=r.top+r.height/2,s0=num(ds.heartSize,120),far=Math.max(Math.hypot(cx,cy),Math.hypot(innerWidth-cx,cy),Math.hypot(cx,innerHeight-cy),Math.hypot(innerWidth-cx,innerHeight-cy)),s1=far*3.2;
-      const g=document.createElement('div'),gi=new Image();g.className='rl-hgrow';gi.src=im.currentSrc||im.src;gi.style.objectPosition=im.style.objectPosition;g.append(gi);
-      g.style.cssText='-webkit-mask-image:'+HEART+';mask-image:'+HEART+';-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat';document.body.append(g);
+      const g=document.createElement('div'),gi=new Image();g.className='rl-hgrow';if(FILL){g.style.background=FILL}else{gi.src=im.currentSrc||im.src;gi.style.objectPosition=im.style.objectPosition;g.append(gi)}
+      g.style.cssText=(FILL?'background:'+FILL+';':'')+'-webkit-mask-image:'+HEART+';mask-image:'+HEART+';-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat';document.body.append(g);
       /* glowing heart edge (data-heart-glow, data-heart-glow-size), like the reviews heart */
       const GL=ds.heartGlow||ds.glowColor||'';let hl=null;if(GL&&GL!=='off'){hl=document.createElement('div');hl.className='rl-hglow';hl.innerHTML='<svg viewBox="0 0 100 90" preserveAspectRatio="none"><path d="M50 88C20 66 2 49 2 28 2 13 13 2 27 2c10 0 18 6 23 14C55 8 63 2 73 2c14 0 25 11 25 26 0 21-18 38-48 60z"/></svg>';hl.style.setProperty('--g',GL);hl.style.setProperty('--gs',(ds.heartGlowSize||'25')+'px');document.body.append(hl)}
-      const pre=new Image();pre.onload=()=>{gi.src=big};pre.src=big;
+      if(!FILL){const pre=new Image();pre.onload=()=>{gi.src=big};pre.src=big}
       const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,t0=performance.now();let done=0;const go=()=>{if(!done){done=1;location.href=url}};
       const step=now=>{const t=Math.min(1,(now-t0)/GMS),k=ease(t),s=s0+(s1-s0)*k,h=s*.9,y=cy-h*.46;
         g.style.webkitMaskSize=g.style.maskSize=s+'px '+h+'px';g.style.webkitMaskPosition=g.style.maskPosition=(cx-s/2)+'px '+y+'px';if(hl){hl.style.cssText+=';left:'+(cx-s/2)+'px;top:'+y+'px;width:'+s+'px;height:'+h+'px';hl.style.opacity=t>.85?(1-t)/.15:1}
