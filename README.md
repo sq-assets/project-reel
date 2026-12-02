@@ -151,3 +151,4 @@ When someone clicks a reel image that links to one of those pages, the page open
 - `data-hover="heart-cursor"` one heart follows the mouse over the images showing that image title; on phones the middle image shows its heart
 - `data-grow-only="meet bea"` only those titles grow open; the other images open their page straight away
 - `data-heart-photo="meet bea"` with `data-open="heart"`: only those titles show their photo in the opening heart; the rest open in a solid heart (`data-heart-fill`, default #E8A6D6) with no photo carried onto the page
+- `data-links="portfolio=#SECTION-ID"`: a link starting with # glides down to that section on the same page (an element id, or a Squarespace section id)
