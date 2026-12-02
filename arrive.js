@@ -8,11 +8,15 @@
   let arr=null;try{arr=JSON.parse(sessionStorage.getItem('rl-arrive')||'null')}catch(e){}
   const path=location.pathname.replace(/\/$/,'')||'/';
   if(!arr||!arr.src||arr.url.replace(/\/$/,'')!==path||Date.now()-arr.t>20000||(PAGES.length&&!PAGES.includes(path)))return;
-  const first=document.querySelector('main .page-section');if(!first)return;
+  /* show the photo full screen straight away (this file can sit in the Header), so the new page never flashes up without it */
+  const cover=document.createElement('div');cover.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;background:#F8F7F6 url("'+arr.src.replace(/"/g,'%22')+'") '+(arr.pos||'50% 50%')+'/cover no-repeat';document.documentElement.append(cover);
+  const done=()=>{cover.style.transition='opacity .3s ease';cover.style.opacity='0';setTimeout(()=>cover.remove(),350)};
+  const build=()=>{
+  const first=document.querySelector('main .page-section');if(!first){done();return}
   /* a first section that already pins (scroll-scrawl etc.) gets the photo in its own space above it */
   const wrapped=first.parentElement&&/scene|pin/i.test(first.parentElement.className)||getComputedStyle(first).position==='sticky';
   const stick=document.createElement('div');stick.className='sh-stick';const pin=document.createElement('div');pin.className='sh-pin';const box=document.createElement('div');box.className='sh-img';
-  const im=new Image();im.src=arr.src;im.alt='';box.append(im);pin.append(box);stick.append(pin);
+  const im=new Image();im.src=arr.src;if(arr.pos)im.style.objectPosition=arr.pos;im.alt='';box.append(im);pin.append(box);stick.append(pin);
   let host;
   if(wrapped){host=document.createElement('div');host.className='sh-solo';host.append(stick);const top=first.parentElement.matches('main,article,.sections,[class*=page-region]')?first:first.parentElement;top.before(host)}
   else{host=first;first.classList.add('sh-sec');if(ds.shift==='on')first.classList.add('sh-'+SIDE);first.prepend(stick)}
@@ -28,5 +32,9 @@
     else{W1=W/2-GAP*1.5;H1=H-top-GAP;L1=SIDE==='left'?GAP:W/2+GAP/2;T1=top}
     box.style.left=(L1*p)+'px';box.style.top=(T1*p)+'px';box.style.width=(W+(W1-W)*p)+'px';box.style.height=(H+(H1-H)*p)+'px';box.style.borderRadius=(R*p)+'px'};
   let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;paint()})},{passive:true});addEventListener('resize',paint);paint();
+  /* hand over from the cover to the real hero once its photo is ready */
+  (im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>requestAnimationFrame(()=>requestAnimationFrame(done)));
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
 })();
 })();
