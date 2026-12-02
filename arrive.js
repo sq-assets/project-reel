@@ -12,9 +12,9 @@
   /* came from the reel to a page that isn't in data-pages: the photo just fades away as the page opens */
   if(reelHit&&!fromReel){const c=document.createElement('div');c.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;background:#F8F7F6 url("'+arr.src.replace(/"/g,'%22')+'") '+(arr.pos||'50% 50%')+'/cover no-repeat;transition:opacity .35s ease';document.documentElement.append(c);
     /* fade as soon as the page's first section has drawn, not when the whole page has finished loading */
-    let gone=0;const fade=()=>{if(gone)return;gone=1;requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.opacity='0';setTimeout(()=>c.remove(),400)}))};
-    const watch=()=>{if(document.querySelector('main .page-section .content-wrapper, main .page-section .section-background'))fade();else if(!gone)requestAnimationFrame(watch)};watch();
-    document.addEventListener('DOMContentLoaded',fade);setTimeout(fade,1500);return}
+    let gone=0;const fade=()=>{if(gone)return;gone=1;c.style.opacity='0';setTimeout(()=>c.remove(),400)};
+    const mo=new MutationObserver(()=>{if(document.querySelector('main .page-section .content-wrapper, main .page-section .section-background')){mo.disconnect();setTimeout(fade,30)}});mo.observe(document.documentElement,{childList:true,subtree:true});
+    document.addEventListener('DOMContentLoaded',()=>{mo.disconnect();fade()});setTimeout(fade,1500);return}
   /* data-always="/about=IMAGE URL, …": these pages always open with that photo, however people arrive (menu, links, typed in) */
   if(!fromReel){const AL={};(ds.always||'').split(',').forEach(x=>{const k=x.indexOf('=');if(k>0)AL[x.slice(0,k).trim().replace(/\/$/,'')||'/']=x.slice(k+1).trim()});if(!AL[path])return;arr={src:AL[path],pos:'50% 50%'}}
   /* show the photo full screen straight away (this file can sit in the Header), so the new page never flashes up without it */
