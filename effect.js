@@ -87,6 +87,8 @@ document.querySelectorAll('.reel').forEach(async row=>{
   /* data-images="one page website=/s/laptop.webp": use an uploaded file (keeps animated WebPs moving) */
   const IMGS={};(ds.images||'').split(',').forEach(p=>{const k=p.indexOf('=');if(k>0)IMGS[p.slice(0,k).trim().toLowerCase()]=p.slice(k+1).trim()});
   if(on('cutout'))sec.classList.add('rl-cutout');
+  /* held reels keep the section exactly as laid out in the editor (same height live and in the editor) */
+  if(on('keep')||on('mobileKeep'))sec.classList.add('rl-keep');
   /* data-heart-position="top-right": the heart sits on the image's top-right corner, just over the edge */
   const HCORNER=['top-right','top-left'].includes((ds.heartPosition||'').toLowerCase());if(HCORNER)sec.classList.add('rl-hc-'+ds.heartPosition.toLowerCase());
   const LMAP={};(ds.links||'').split(',').forEach(p=>{const k=p.indexOf('=');if(k>0)LMAP[p.slice(0,k).trim().toLowerCase()]=p.slice(k+1).trim()});
@@ -158,7 +160,7 @@ document.querySelectorAll('.reel').forEach(async row=>{
     O=0;if(ph&&ds.mobileStart){const k=ds.mobileStart.trim().toLowerCase(),c=cards.find(c=>(c.dataset.t||'')===k);if(c)O=clamp(c.offsetLeft+c.offsetWidth/2-W/2,0,D)}
     len=(D-O)/(innerHeight*num(ds.speed,1));
     /* held stage: sticks at the top, or (if taller than the screen) with its bottom on the screen's bottom */
-    if(stage.isConnected){if(!(ph&&BOT))sec.style.setProperty('min-height','0px','important');const st=Math.min(0,innerHeight-stage.offsetHeight);stage.style.top=st+'px';if(ST==null)ST=st}else{stage.style.top='';if(!BOT)sec.style.removeProperty('min-height')}
+    if(stage.isConnected){const st=Math.min(0,innerHeight-stage.offsetHeight);stage.style.top=st+'px';if(ST==null)ST=st}else{stage.style.top=''}
     if(scene.isConnected)scene.style.height=((stage.isConnected?stage:sec).getBoundingClientRect().height+innerHeight*len+innerHeight*num(ds.hold,.3))+'px';
     update();paint()};
   let mid=null;
