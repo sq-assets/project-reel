@@ -127,6 +127,8 @@ document.querySelectorAll('.reel').forEach(async row=>{
   const stage=document.createElement('div');stage.className='rl-stage';let kept=[];
   const hb=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-bottom'))||0;
   const size=()=>{
+    /* in the editor: leave the section exactly as Squarespace lays it out, so the Code Block can be seen and moved */
+    if(document.body.classList.contains('sqs-edit-mode-active')){['min-height','height','top'].forEach(k=>sec.style.removeProperty(k));sec.classList.remove('rl-bot');track.style.top='';return}
     const frames=cards.map(c=>c.querySelector('.rl-frame'));
     if(mob){cards.forEach((c,i)=>{c.style.width=c.style.marginTop=frames[i].style.height=''});return}
     if(FIT==='block'&&!ph&&!DB0){const o=BLEED?host.getBoundingClientRect().left-sec.getBoundingClientRect().left:0;
