@@ -7,7 +7,9 @@
   if(ds.backBg)document.documentElement.style.setProperty('--sh-back-bg',ds.backBg);
   let arr=null;try{arr=JSON.parse(sessionStorage.getItem('rl-arrive')||'null')}catch(e){}
   const path=location.pathname.replace(/\/$/,'')||'/';
-  if(!arr||!arr.src||arr.url.replace(/\/$/,'')!==path||Date.now()-arr.t>20000||(PAGES.length&&!PAGES.includes(path)))return;
+  let fromReel=!!(arr&&arr.src&&arr.url.replace(/\/$/,'')===path&&Date.now()-arr.t<=20000&&(!PAGES.length||PAGES.includes(path)));
+  /* data-always="/about=IMAGE URL, …": these pages always open with that photo, however people arrive (menu, links, typed in) */
+  if(!fromReel){const AL={};(ds.always||'').split(',').forEach(x=>{const k=x.indexOf('=');if(k>0)AL[x.slice(0,k).trim().replace(/\/$/,'')||'/']=x.slice(k+1).trim()});if(!AL[path])return;arr={src:AL[path],pos:'50% 50%'}}
   /* show the photo full screen straight away (this file can sit in the Header), so the new page never flashes up without it */
   const cover=document.createElement('div');cover.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;background:#F8F7F6 url("'+arr.src.replace(/"/g,'%22')+'") '+(arr.pos||'50% 50%')+'/cover no-repeat';document.documentElement.append(cover);
   const done=()=>{cover.style.transition='opacity .3s ease';cover.style.opacity='0';setTimeout(()=>cover.remove(),350)};
@@ -21,7 +23,7 @@
   if(wrapped){host=document.createElement('div');host.className='sh-solo';host.append(stick);const top=first.parentElement.matches('main,article,.sections,[class*=page-region]')?first:first.parentElement;top.before(host)}
   else{host=first;first.classList.add('sh-sec');if(ds.shift==='on')first.classList.add('sh-'+SIDE);first.prepend(stick)}
   const hd=document.querySelector('#header');
-  const b=document.createElement('a');b.className='sh-back';b.href='/';b.textContent='← Back';b.addEventListener('click',e=>{e.preventDefault();history.back()});document.body.append(b);
+  if(fromReel){const b=document.createElement('a');b.className='sh-back';b.href='/';b.textContent='← Back';b.addEventListener('click',e=>{e.preventDefault();history.back()});document.body.append(b)}
   const t=()=>document.documentElement.style.setProperty('--sh-top',((hd?hd.getBoundingClientRect().bottom:0)+16)+'px');t();addEventListener('resize',t);
   const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
   const paint=()=>{const W=innerWidth,H=innerHeight,top=(hd?hd.getBoundingClientRect().bottom:0)+GAP;
