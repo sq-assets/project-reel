@@ -48,7 +48,9 @@ document.querySelectorAll('.reel').forEach(async row=>{
   /* page-to-page crossfade (Chrome/Safari): the full-screen image stays on screen while the post loads */
   if(OPEN==='grow'&&!document.getElementById('rl-vt')){const v=document.createElement('style');v.id='rl-vt';v.textContent='@view-transition{navigation:auto}::view-transition-group(root){animation-duration:.6s}';document.head.append(v)}
   addEventListener('pageshow',()=>{document.querySelectorAll('.rl-grow,.rl-hgrow,.rl-hglow').forEach(n=>n.remove());growing=0});
-  const isPost=(it,url)=>!NEWTAB&&OPEN==='grow'&&it.assetUrl&&new URL(url,location.href).origin===location.origin;
+  /* data-grow-only="meet bea": only these titles grow open; every other image opens its page straight away */
+  const GONLY=(ds.growOnly||'').split(',').map(t=>t.trim().toLowerCase()).filter(Boolean);
+  const isPost=(it,url)=>!NEWTAB&&OPEN==='grow'&&it.assetUrl&&new URL(url,location.href).origin===location.origin&&(!GONLY.length||GONLY.includes((it.title||'').trim().toLowerCase()));
   row.innerHTML='';sec.classList.add('rl-on');
   const layer=document.createElement('div');layer.className='rl-layer';
   const track=document.createElement('div');track.className='rl-track';layer.append(track);
@@ -117,6 +119,7 @@ document.querySelectorAll('.reel').forEach(async row=>{
     if(LINK&&isPost(it,url)){let pf=0;
       el.addEventListener('pointerenter',()=>{if(pf)return;pf=1;const l=document.createElement('link');l.rel='prefetch';l.href=url;document.head.append(l)});
       el.querySelectorAll('a').forEach(a=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();grow(fr,im,it,url)}))}
+    else if(LINK&&!NEWTAB){let pf=0;el.addEventListener('pointerenter',()=>{if(pf)return;pf=1;const l=document.createElement('link');l.rel='prefetch';l.href=url;document.head.append(l)})}
     track.append(el);return el});
   /* data-hover="heart-cursor": one heart follows the mouse over the images and shows that image's title */
   if(HCUR){sec.classList.add('rl-hcur');const ch=document.createElement('span');ch.className='rl-heart rl-cheart';ch.setAttribute('aria-hidden','true');ch.innerHTML='<svg viewBox="0 0 100 90"><path d="M50 88C20 66 2 49 2 28 2 13 13 2 27 2c10 0 18 6 23 14C55 8 63 2 73 2c14 0 25 11 25 26 0 21-18 38-48 60z"/></svg><b></b>';sec.append(ch);

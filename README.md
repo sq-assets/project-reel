@@ -149,3 +149,4 @@ When someone clicks a reel image that links to one of those pages, the page open
 - `data-heart-text-size="10px"` sets the size of the word in the heart (otherwise it scales with the heart)
 - `data-hover="title"` shows the title over the image on hover on a pink highlight (`data-hover-title-bg`, `data-hover-title-color`, `data-hover-title-size`, `data-hover-title-font`); phones show it on the middle image
 - `data-hover="heart-cursor"` one heart follows the mouse over the images showing that image title; on phones the middle image shows its heart
+- `data-grow-only="meet bea"` only those titles grow open; the other images open their page straight away
