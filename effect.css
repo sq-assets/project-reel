@@ -72,4 +72,5 @@ body:not(.sqs-edit-mode-active) .rl-phone.rl-solo>.content-wrapper{visibility:hi
 /* data-mobile-keep: the sections above the reel hold with it on phones */
 .rl-scene>.rl-stage{position:sticky;top:0}
 .rl-stage>.page-section{position:relative!important;top:auto!important}
-.rl-phone .rl-info{width:auto}
+.rl-phone .rl-info{width:min(calc(100vw - 40px),440px);position:relative;left:50%;transform:translateX(-50%)}
+.rl-phone .rl-ex{font-size:var(--rl-xs-m,17px)!important;line-height:1.15!important;letter-spacing:-.01em!important;text-align:center}
