@@ -125,15 +125,18 @@ document.querySelectorAll('.reel').forEach(async row=>{
       layer.style.left=-o+'px';layer.style.width=(BLEED?sec.clientWidth:host.clientWidth)+'px';if(BLEED&&!ds.padding)layer.style.setProperty('--rl-pad',o+'px')}
     const VARY=on('vary'),AMT=clamp(num(ds.varyAmount,.3),0,.9),AL={top:0,center:.5,middle:.5,bottom:1}[(ds.align||'bottom').toLowerCase()];
     /* phones: the strip sits where the Code Block is in your phone layout */
-    const mh=H();
+    let mh=H();
     const MA=(ds.mobileAlign||'').toLowerCase(),BOT=MA==='bottom',TOPA=MA==='top';
     /* data-mobile-align="top": on phones the strip sits just under the header (data-mobile-top gap) and the section shrinks to fit it */
     const hdb=()=>{if(hb())return hb();const hd=document.querySelector('#header');if(!hd)return 0;const c=getComputedStyle(hd);return /fixed|sticky/.test(c.position)?hd.getBoundingClientRect().bottom:0};
     if(ph&&TOPA){const g=num(ds.mobileTop,16),t=hdb()+g;track.style.top=t.toFixed(1)+'px';sec.style.setProperty('min-height',(t+mh+capH()+g)+'px','important');sec.style.setProperty('height',(t+mh+capH()+g)+'px','important')}
     else if(TOPA){sec.style.removeProperty('min-height');sec.style.removeProperty('height')}
     /* data-mobile-align="bottom": on phones the strip sits at the bottom of the screen from the moment the page opens, and stays there while it scrolls */
-    ST=null;if(ph&&BOT){const gB=num(ds.mobileBottom,24),exH=INFO==='off'||off('mobileInfo')?0:Math.max(0,...cards.map(c=>{const x=c.querySelector('.rl-info>div');return x?x.scrollHeight+12:0})),need=mh+capH()+exH+gB+16,docTop=(scene.isConnected?scene:sec).getBoundingClientRect().top+scrollY;
+    ST=null;if(ph&&BOT){const gB=num(ds.mobileBottom,24),exH=INFO==='off'||off('mobileInfo')?0:Math.max(0,...cards.map(c=>{const x=c.querySelector('.rl-info>div');return x?x.scrollHeight+12:0})),docTop=(scene.isConnected?scene:sec).getBoundingClientRect().top+scrollY;
       const kept=stage.isConnected?stage.offsetHeight-sec.offsetHeight:0;
+      /* shrink the photos if the screen can't fit them with their caption and intro */
+      {const room=innerHeight-(stage.isConnected?docTop+kept:hb())-capH()-exH-gB-16;if(room>80&&mh>room)mh=room}
+      const need=mh+capH()+exH+gB+16;
       ST=stage.isConnected?docTop:Math.max(hb(),Math.min(docTop,innerHeight-need));const hgt=Math.max(need,innerHeight-(stage.isConnected?docTop+kept:ST));
       ['min-height','height'].forEach(k=>sec.style.setProperty(k,hgt+'px','important'));if(stage.isConnected)sec.style.removeProperty('top');else sec.style.setProperty('top',ST+'px','important');
       track.style.top=Math.max(0,hgt-mh-capH()-exH-gB).toFixed(1)+'px'}
