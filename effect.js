@@ -83,7 +83,7 @@ document.querySelectorAll('.reel').forEach(async row=>{
      sec.style.setProperty('--rl-ex-font',c.fontFamily);sec.style.setProperty('--rl-xs',c.fontSize);sec.style.setProperty('--rl-ex-lh',c.lineHeight);sec.style.setProperty('--rl-ex-ls',c.letterSpacing);sec.style.setProperty('--rl-ex-w',c.fontWeight);box.remove()}}
    if(ds.excerptWidth)sec.style.setProperty('--rl-ex-width',/^[\d.]+$/.test(ds.excerptWidth)?ds.excerptWidth+'px':ds.excerptWidth);
    if(ds.excerptCase)sec.style.setProperty('--rl-ex-case',ds.excerptCase);
-[['excerptSize','--rl-xs'],['mobileExcerptSize','--rl-xs-m'],['excerptColor','--rl-ex-color'],['excerptWeight','--rl-ex-w']].forEach(([k,v])=>{if(ds[k])sec.style.setProperty(v,ds[k])})}
+[['excerptSize','--rl-xs'],['mobileExcerptSize','--rl-xs-m'],['mobileExcerptAlign','--rl-ex-align-m'],['excerptColor','--rl-ex-color'],['excerptWeight','--rl-ex-w']].forEach(([k,v])=>{if(ds[k])sec.style.setProperty(v,ds[k])})}
   /* data-images="one page website=/s/laptop.webp": use an uploaded file (keeps animated WebPs moving) */
   const IMGS={};(ds.images||'').split(',').forEach(p=>{const k=p.indexOf('=');if(k>0)IMGS[p.slice(0,k).trim().toLowerCase()]=p.slice(k+1).trim()});
   if(on('cutout'))sec.classList.add('rl-cutout');

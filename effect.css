@@ -72,8 +72,8 @@ body:not(.sqs-edit-mode-active) .rl-phone.rl-solo>.content-wrapper{visibility:hi
 /* data-mobile-keep: the sections above the reel hold with it on phones */
 .rl-scene>.rl-stage{position:sticky;top:0}
 .rl-stage>.page-section{position:relative!important;top:auto!important}
-.rl-phone .rl-info{width:min(calc(100vw - 40px),440px);position:relative;left:50%;transform:translateX(-50%)}
-.rl-phone .rl-ex{font-size:var(--rl-xs-m,14px)!important;line-height:1.2!important;letter-spacing:0!important;text-align:center;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--rl-ex-lines,6);overflow:hidden}
+.rl-phone .rl-info{width:auto}
+.rl-phone .rl-ex{font-size:var(--rl-xs-m,var(--rl-tsm,.66rem))!important;line-height:1.3!important;letter-spacing:.08em!important;text-align:var(--rl-ex-align-m,right);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--rl-ex-lines,6);overflow:hidden}
 
 /* data-cutout="on": no box behind transparent images, and the glow follows their shape */
 .rl-cutout .rl-frame{background:none;overflow:visible}
@@ -81,3 +81,6 @@ body:not(.sqs-edit-mode-active) .rl-phone.rl-solo>.content-wrapper{visibility:hi
 .rl-cutout .rl-frame img{transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .4s ease}
 .rl-cutout .rl-item.on .rl-frame img,.rl-cutout .rl-frame:hover img{filter:drop-shadow(0 0 var(--rl-img-glow-size,25px) var(--rl-img-glow,transparent)) drop-shadow(0 0 calc(var(--rl-img-glow-size,25px)*.35) var(--rl-img-glow,transparent))}
 .rl-layer.rl-phone{overflow:visible;clip-path:inset(-100vh 0 -100vh 0)}
+/* phones can't hover: the image in the middle shows its heart */
+@media (hover:none){.rl-phone .rl-item.on .rl-heart{display:block;opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.rl-phone .rl-item.on .rl-heart{opacity:1;transform:translate(-50%,-50%) scale(1)}
