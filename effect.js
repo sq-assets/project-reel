@@ -167,7 +167,7 @@ document.querySelectorAll('.reel').forEach(async row=>{
     if(!keep&&stage.isConnected){scene.before(...kept);scene.append(sec);stage.remove();kept=[]}
     if(!want&&scene.isConnected){scene.replaceWith(sec)}
     if(want&&!scene.isConnected){sec.before(scene);scene.append(sec)}
-    if(keep&&!stage.isConnected){kept=[];let n=scene.previousElementSibling;while(n&&n.matches('.page-section')){kept.unshift(n);n=n.previousElementSibling}if(kept.length){stage.append(...kept,sec);scene.append(stage)}}
+    if(keep&&!stage.isConnected){kept=[];let n=scene.previousElementSibling;while(n&&n.matches('.page-section')){kept.unshift(n);n=n.previousElementSibling}if(kept.length){stage.append(...kept,sec);scene.append(stage);requestAnimationFrame(()=>{size();requestAnimationFrame(size)});if(document.fonts)document.fonts.ready.then(()=>size())}}
     size()};
   if(mob===null)mode();
   new MutationObserver(mode).observe(document.body,{attributes:true,attributeFilter:['class']});
