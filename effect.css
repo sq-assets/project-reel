@@ -80,3 +80,4 @@ body:not(.sqs-edit-mode-active) .rl-phone.rl-solo>.content-wrapper{visibility:hi
 .rl-cutout .rl-item.on .rl-frame,.rl-cutout .rl-frame:hover{box-shadow:none}
 .rl-cutout .rl-frame img{transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .4s ease}
 .rl-cutout .rl-item.on .rl-frame img,.rl-cutout .rl-frame:hover img{filter:drop-shadow(0 0 var(--rl-img-glow-size,25px) var(--rl-img-glow,transparent)) drop-shadow(0 0 calc(var(--rl-img-glow-size,25px)*.35) var(--rl-img-glow,transparent))}
+.rl-layer.rl-phone{overflow:visible;clip-path:inset(-100vh 0 -100vh 0)}
