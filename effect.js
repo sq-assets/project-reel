@@ -125,8 +125,13 @@ document.querySelectorAll('.reel').forEach(async row=>{
     const VARY=on('vary'),AMT=clamp(num(ds.varyAmount,.3),0,.9),AL={top:0,center:.5,middle:.5,bottom:1}[(ds.align||'bottom').toLowerCase()];
     /* phones: the strip sits where the Code Block is in your phone layout */
     const mh=H();
-    const BOT=(ds.mobileAlign||'').toLowerCase()==='bottom';if(ph&&BOT)sec.style.setProperty('min-height',(innerHeight-hb())+'px','important');else if(BOT)sec.style.removeProperty('min-height');
-    if(ph&&BOT){const view=innerHeight-hb();track.style.top=Math.max(0,view-mh-capH()-num(ds.mobileBottom,24)).toFixed(1)+'px'}
+    const MA=(ds.mobileAlign||'').toLowerCase(),BOT=MA==='bottom',TOPA=MA==='top';
+    /* data-mobile-align="top": on phones the strip sits just under the header (data-mobile-top gap) and the section shrinks to fit it */
+    const hdb=()=>{if(hb())return hb();const hd=document.querySelector('#header');if(!hd)return 0;const c=getComputedStyle(hd);return /fixed|sticky/.test(c.position)?hd.getBoundingClientRect().bottom:0};
+    if(ph&&TOPA){const g=num(ds.mobileTop,16),t=hdb()+g;track.style.top=t.toFixed(1)+'px';sec.style.setProperty('min-height',(t+mh+capH()+g)+'px','important');sec.style.setProperty('height',(t+mh+capH()+g)+'px','important')}
+    else if(TOPA){sec.style.removeProperty('min-height');sec.style.removeProperty('height')}
+    if(ph&&BOT)sec.style.setProperty('min-height',(innerHeight-hb())+'px','important');else if(BOT)sec.style.removeProperty('min-height');
+    if(ph&&TOPA){}else if(ph&&BOT){const view=innerHeight-hb();track.style.top=Math.max(0,view-mh-capH()-num(ds.mobileBottom,24)).toFixed(1)+'px'}
     else if(phBlock()){const view=Math.min(sec.clientHeight,innerHeight-hb()),bt=host.getBoundingClientRect().top-sec.getBoundingClientRect().top;
       track.style.top=Math.max(0,Math.min(bt,view-mh-capH()-16)).toFixed(1)+'px'}else track.style.top='';
     cards.forEach((c,i)=>{const h=c.feat?mh:mh/(HASF?FS:1)*(VARY?1-AMT*PAT[i%PAT.length]:1);
