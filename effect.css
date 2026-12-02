@@ -74,3 +74,9 @@ body:not(.sqs-edit-mode-active) .rl-phone.rl-solo>.content-wrapper{visibility:hi
 .rl-stage>.page-section{position:relative!important;top:auto!important}
 .rl-phone .rl-info{width:min(calc(100vw - 40px),440px);position:relative;left:50%;transform:translateX(-50%)}
 .rl-phone .rl-ex{font-size:var(--rl-xs-m,17px)!important;line-height:1.15!important;letter-spacing:-.01em!important;text-align:center}
+
+/* data-cutout="on": no box behind transparent images, and the glow follows their shape */
+.rl-cutout .rl-frame{background:none;overflow:visible}
+.rl-cutout .rl-item.on .rl-frame,.rl-cutout .rl-frame:hover{box-shadow:none}
+.rl-cutout .rl-frame img{object-fit:contain;transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .4s ease}
+.rl-cutout .rl-item.on .rl-frame img,.rl-cutout .rl-frame:hover img{filter:drop-shadow(0 0 var(--rl-img-glow-size,25px) var(--rl-img-glow,transparent)) drop-shadow(0 0 calc(var(--rl-img-glow-size,25px)*.35) var(--rl-img-glow,transparent))}

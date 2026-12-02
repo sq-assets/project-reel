@@ -25,7 +25,7 @@ document.querySelectorAll('.reel').forEach(async row=>{
   const OPEN0=(ds.open||'grow').toLowerCase(),HEARTOPEN=OPEN0==='heart',OPEN=HEARTOPEN?'grow':OPEN0,GMS=num(ds.growSpeed,1400);let growing=0;
   const HEART="url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90'%3E%3Cpath d='M50 88C20 66 2 49 2 28 2 13 13 2 27 2c10 0 18 6 23 14C55 8 63 2 73 2c14 0 25 11 25 26 0 21-18 38-48 60z'/%3E%3C/svg%3E\")";
   const grow=(fr,im,it,url)=>{if(growing)return;growing=1;
-    const r=fr.getBoundingClientRect(),big=it.assetUrl.split('?')[0]+'?format=2500w';
+    const r=fr.getBoundingClientRect(),big=IMGS[(it.title||'').trim().toLowerCase()]||it.assetUrl.split('?')[0]+'?format=2500w';
     try{sessionStorage.setItem('rl-arrive',JSON.stringify({url:new URL(url,location.href).pathname,src:big,pos:im.style.objectPosition||'50% 50%',t:Date.now()}))}catch(e){}
     /* data-open="heart": a heart-shaped window grows out from the middle of the image until it fills the screen */
     if(HEARTOPEN){const cx=r.left+r.width/2,cy=r.top+r.height/2,s0=num(ds.heartSize,120),far=Math.max(Math.hypot(cx,cy),Math.hypot(innerWidth-cx,cy),Math.hypot(cx,innerHeight-cy),Math.hypot(innerWidth-cx,innerHeight-cy)),s1=far*3.2;
@@ -84,12 +84,15 @@ document.querySelectorAll('.reel').forEach(async row=>{
    if(ds.excerptWidth)sec.style.setProperty('--rl-ex-width',/^[\d.]+$/.test(ds.excerptWidth)?ds.excerptWidth+'px':ds.excerptWidth);
    if(ds.excerptCase)sec.style.setProperty('--rl-ex-case',ds.excerptCase);
 [['excerptSize','--rl-xs'],['mobileExcerptSize','--rl-xs-m'],['excerptColor','--rl-ex-color'],['excerptWeight','--rl-ex-w']].forEach(([k,v])=>{if(ds[k])sec.style.setProperty(v,ds[k])})}
+  /* data-images="one page website=/s/laptop.webp": use an uploaded file (keeps animated WebPs moving) */
+  const IMGS={};(ds.images||'').split(',').forEach(p=>{const k=p.indexOf('=');if(k>0)IMGS[p.slice(0,k).trim().toLowerCase()]=p.slice(k+1).trim()});
+  if(on('cutout'))sec.classList.add('rl-cutout');
   const LMAP={};(ds.links||'').split(',').forEach(p=>{const k=p.indexOf('=');if(k>0)LMAP[p.slice(0,k).trim().toLowerCase()]=p.slice(k+1).trim()});
   const cards=items.map((it,i)=>{
     const el=document.createElement('article');el.className='rl-item';el.dataset.t=(it.title||'').trim().toLowerCase();
     const url=LMAP[(it.title||'').trim().toLowerCase()]||it.sourceUrl||it.fullUrl;
     const fr=document.createElement(LINK?'a':'div');fr.className='rl-frame';if(LINK){fr.href=url;if(NEWTAB){fr.target='_blank';fr.rel='noopener'}}
-    const im=document.createElement('img');im.alt=i<ORIG?esc(it.title):'';im.loading=i<4?'eager':'lazy';im.decoding='async';im.src=img(it.assetUrl);fr.append(im);
+    const im=document.createElement('img');im.alt=i<ORIG?esc(it.title):'';im.loading=i<4?'eager':'lazy';im.decoding='async';im.src=IMGS[(it.title||'').trim().toLowerCase()]||img(it.assetUrl);fr.append(im);
     if(ds.hover==='heart'){const h=document.createElement('span');h.className='rl-heart';h.setAttribute('aria-hidden','true');h.innerHTML='<svg viewBox="0 0 100 90"><path d="M50 88C20 66 2 49 2 28 2 13 13 2 27 2c10 0 18 6 23 14C55 8 63 2 73 2c14 0 25 11 25 26 0 21-18 38-48 60z"/></svg><b></b>';h.querySelector('b').textContent=ds.heartText||ds.linkText||'Read more';fr.append(h)}
     const fs=(it.mediaFocalPoint||{});if(fs.x!=null)im.style.objectPosition=(fs.x*100)+'% '+(fs.y*100)+'%';
     el.append(fr);
