@@ -25,7 +25,7 @@ a.rl-frame{cursor:pointer}
 /* phones / touch: a swipeable row, info always open */
 .rl-mobile.page-section{flex-wrap:wrap}
 .rl-mobile>.content-wrapper,.rl-mobile .rl-layer{flex:0 0 100%;width:100%;max-width:100%}
-.rl-mobile.rl-solo>.content-wrapper{display:none}
+body:not(.sqs-edit-mode-active) .rl-mobile.rl-solo>.content-wrapper{display:none}
 .rl-mobile .rl-layer{position:relative;inset:auto;overflow:visible}
 .rl-mobile .rl-track{position:relative;top:0;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 var(--rl-pad,5vw) 8px;scroll-padding:0 var(--rl-pad,5vw);transform:none!important;width:100%;box-sizing:border-box}
 .rl-mobile .rl-track::-webkit-scrollbar{display:none}
@@ -44,7 +44,7 @@ body.sqs-edit-mode-active .fe-block .reel:before{content:'PROJECT REEL';position
 .rl-grow img{display:block;width:100%;height:100%;object-fit:cover}
 /* phones scrolling sideways as you scroll down (data-mobile="scroll") */
 .rl-phone .rl-track{top:var(--rl-ym,22%);gap:var(--rl-gm,16px);padding:0 var(--rl-pad,6vw)}
-.rl-phone.rl-solo>.content-wrapper{visibility:hidden}
+body:not(.sqs-edit-mode-active) .rl-phone.rl-solo>.content-wrapper{visibility:hidden}
 .rl-phone .rl-cap{font-size:var(--rl-tsm,.66rem)!important;gap:.5em;margin-top:8px}
 .rl-cap .rl-title{min-width:0}
 
