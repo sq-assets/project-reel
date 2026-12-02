@@ -86,7 +86,7 @@ document.querySelectorAll('.reel').forEach(async row=>{
 [['excerptSize','--rl-xs'],['excerptColor','--rl-ex-color'],['excerptWeight','--rl-ex-w']].forEach(([k,v])=>{if(ds[k])sec.style.setProperty(v,ds[k])})}
   const LMAP={};(ds.links||'').split(',').forEach(p=>{const k=p.indexOf('=');if(k>0)LMAP[p.slice(0,k).trim().toLowerCase()]=p.slice(k+1).trim()});
   const cards=items.map((it,i)=>{
-    const el=document.createElement('article');el.className='rl-item';
+    const el=document.createElement('article');el.className='rl-item';el.dataset.t=(it.title||'').trim().toLowerCase();
     const url=LMAP[(it.title||'').trim().toLowerCase()]||it.sourceUrl||it.fullUrl;
     const fr=document.createElement(LINK?'a':'div');fr.className='rl-frame';if(LINK){fr.href=url;if(NEWTAB){fr.target='_blank';fr.rel='noopener'}}
     const im=document.createElement('img');im.alt=i<ORIG?esc(it.title):'';im.loading=i<4?'eager':'lazy';im.decoding='async';im.src=img(it.assetUrl);fr.append(im);
@@ -114,7 +114,7 @@ document.querySelectorAll('.reel').forEach(async row=>{
   cards.forEach(el=>{el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')open(el)});el.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')openT=setTimeout(()=>open(null),120)})});
   (FIT==='block'?host:sec).append(layer);if(sec.querySelectorAll('.fe-block').length<2)sec.classList.add('rl-solo');
   /* layout and scroll */
-  let W=0,D=0,len=0,cur=0,tgt=0,raf=null,mob=null;
+  let W=0,D=0,O=0,len=0,cur=0,tgt=0,raf=null,mob=null;
   const scene=document.createElement('div');scene.className='rl-scene';
   const hb=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-bottom'))||0;
   const size=()=>{
@@ -125,14 +125,18 @@ document.querySelectorAll('.reel').forEach(async row=>{
     const VARY=on('vary'),AMT=clamp(num(ds.varyAmount,.3),0,.9),AL={top:0,center:.5,middle:.5,bottom:1}[(ds.align||'bottom').toLowerCase()];
     /* phones: the strip sits where the Code Block is in your phone layout */
     const mh=H();
-    if(phBlock()){const view=Math.min(sec.clientHeight,innerHeight-hb()),bt=host.getBoundingClientRect().top-sec.getBoundingClientRect().top;
+    if(ph&&(ds.mobileAlign||'').toLowerCase()==='bottom'){const view=Math.min(sec.clientHeight,innerHeight-hb());track.style.top=Math.max(0,view-mh-capH()-num(ds.mobileBottom,24)).toFixed(1)+'px'}
+    else if(phBlock()){const view=Math.min(sec.clientHeight,innerHeight-hb()),bt=host.getBoundingClientRect().top-sec.getBoundingClientRect().top;
       track.style.top=Math.max(0,Math.min(bt,view-mh-capH()-16)).toFixed(1)+'px'}else track.style.top='';
     cards.forEach((c,i)=>{const h=c.feat?mh:mh/(HASF?FS:1)*(VARY?1-AMT*PAT[i%PAT.length]:1);
       frames[i].style.height=h.toFixed(1)+'px';c.style.width=(h*(c.ar||num(ds.fallbackRatio,.8))).toFixed(1)+'px';c.style.marginTop=((mh-h)*(AL??1)).toFixed(1)+'px'});
-    W=layer.clientWidth;D=Math.max(0,track.scrollWidth-W);len=D/(innerHeight*num(ds.speed,1));
+    W=layer.clientWidth;D=Math.max(0,track.scrollWidth-W);
+    /* data-mobile-start="meet bea": on phones the strip starts with that image in the middle */
+    O=0;if(ph&&ds.mobileStart){const k=ds.mobileStart.trim().toLowerCase(),c=cards.find(c=>(c.dataset.t||'')===k);if(c)O=clamp(c.offsetLeft+c.offsetWidth/2-W/2,0,D)}
+    len=(D-O)/(innerHeight*num(ds.speed,1));
     if(scene.isConnected)scene.style.height=(sec.getBoundingClientRect().height+innerHeight*len+innerHeight*num(ds.hold,.3))+'px';
     update();paint()};
-  const paint=()=>{if(mob)return;const p=len?clamp(cur/len):0;track.style.transform='translateX('+(-D*p).toFixed(1)+'px)'};
+  const paint=()=>{if(mob)return;const p=len?clamp(cur/len):0;track.style.transform='translateX('+(-(O+(D-O)*p)).toFixed(1)+'px)'};
   const tick=()=>{cur+=(tgt-cur)*SMOOTH;if(Math.abs(tgt-cur)<.0005)cur=tgt;paint();raf=cur!==tgt?requestAnimationFrame(tick):null};
   const update=()=>{if(mob||!scene.isConnected)return;tgt=clamp((hb()-scene.getBoundingClientRect().top)/innerHeight,0,len);if(!raf)raf=requestAnimationFrame(tick)};
   const mode=()=>{
