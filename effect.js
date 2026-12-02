@@ -91,16 +91,16 @@ document.querySelectorAll('.reel').forEach(async row=>{
   if(on('keep')||on('mobileKeep'))sec.classList.add('rl-keep');
   /* data-heart-position="top-right": the heart sits on the image's top-right corner, just over the edge */
   const HCORNER=['top-right','top-left'].includes((ds.heartPosition||'').toLowerCase());if(HCORNER)sec.classList.add('rl-hc-'+ds.heartPosition.toLowerCase());
-  const DB0=(ds.position||'').toLowerCase()==='bottom';
+  const DB0=(ds.position||'').toLowerCase()==='bottom',HCUR=(ds.hover||'').toLowerCase()==='heart-cursor';
   const LMAP={};(ds.links||'').split(',').forEach(p=>{const k=p.indexOf('=');if(k>0)LMAP[p.slice(0,k).trim().toLowerCase()]=p.slice(k+1).trim()});
   const cards=items.map((it,i)=>{
-    const el=document.createElement('article');el.className='rl-item';el.dataset.t=(it.title||'').trim().toLowerCase();
+    const el=document.createElement('article');el.className='rl-item';el.dataset.t=(it.title||'').trim().toLowerCase();el.dataset.title=esc(it.title);
     const url=LMAP[(it.title||'').trim().toLowerCase()]||it.sourceUrl||it.fullUrl;
     const fr=document.createElement(LINK?'a':'div');fr.className='rl-frame';if(LINK){fr.href=url;if(NEWTAB){fr.target='_blank';fr.rel='noopener'}}
     const im=document.createElement('img');im.alt=i<ORIG?esc(it.title):'';im.loading=i<4?'eager':'lazy';im.decoding='async';im.src=IMGS[(it.title||'').trim().toLowerCase()]||img(it.assetUrl);fr.append(im);
     /* data-hover="title": the title shows over the image on hover, on a pink highlight */
     if(ds.hover==='title'){const t=document.createElement('span');t.className='rl-htitle';t.setAttribute('aria-hidden','true');t.textContent=esc(it.title);fr.append(t)}
-    if(ds.hover==='heart'){const h=document.createElement('span');h.className='rl-heart';h.setAttribute('aria-hidden','true');h.innerHTML='<svg viewBox="0 0 100 90"><path d="M50 88C20 66 2 49 2 28 2 13 13 2 27 2c10 0 18 6 23 14C55 8 63 2 73 2c14 0 25 11 25 26 0 21-18 38-48 60z"/></svg><b></b>';h.querySelector('b').textContent=ds.heartText||ds.linkText||'Read more';if(HCORNER){el.classList.add('rl-hc');el.append(h)}else fr.append(h)}
+    if(ds.hover==='heart'||HCUR){const h=document.createElement('span');h.className='rl-heart';h.setAttribute('aria-hidden','true');h.innerHTML='<svg viewBox="0 0 100 90"><path d="M50 88C20 66 2 49 2 28 2 13 13 2 27 2c10 0 18 6 23 14C55 8 63 2 73 2c14 0 25 11 25 26 0 21-18 38-48 60z"/></svg><b></b>';h.querySelector('b').textContent=HCUR?esc(it.title):(ds.heartText||ds.linkText||'Read more');if(HCORNER){el.classList.add('rl-hc');el.append(h)}else fr.append(h)}
     const fs=(it.mediaFocalPoint||{});if(fs.x!=null)im.style.objectPosition=(fs.x*100)+'% '+(fs.y*100)+'%';
     el.append(fr);
     if(!off('captions')){const c=document.createElement('p');c.className='rl-cap';
@@ -118,6 +118,13 @@ document.querySelectorAll('.reel').forEach(async row=>{
       el.addEventListener('pointerenter',()=>{if(pf)return;pf=1;const l=document.createElement('link');l.rel='prefetch';l.href=url;document.head.append(l)});
       el.querySelectorAll('a').forEach(a=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();grow(fr,im,it,url)}))}
     track.append(el);return el});
+  /* data-hover="heart-cursor": one heart follows the mouse over the images and shows that image's title */
+  if(HCUR){sec.classList.add('rl-hcur');const ch=document.createElement('span');ch.className='rl-heart rl-cheart';ch.setAttribute('aria-hidden','true');ch.innerHTML='<svg viewBox="0 0 100 90"><path d="M50 88C20 66 2 49 2 28 2 13 13 2 27 2c10 0 18 6 23 14C55 8 63 2 73 2c14 0 25 11 25 26 0 21-18 38-48 60z"/></svg><b></b>';sec.append(ch);
+    let mx=-1,my=-1,over=null;const hb_=ch.querySelector('b');
+    const look=()=>{if(mx<0||document.body.classList.contains('sqs-edit-mode-active')){ch.classList.remove('on');return}const t=document.elementFromPoint(mx,my),c=t&&t.closest&&t.closest('.rl-frame')&&t.closest('.rl-item');
+      if(c&&cards.includes(c)){if(c!==over){over=c;hb_.textContent=c.dataset.title||''}ch.style.left=mx+'px';ch.style.top=my+'px';ch.classList.add('on')}else{over=null;ch.classList.remove('on')}};
+    addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX;my=e.clientY;look()},{passive:true});
+    addEventListener('scroll',()=>requestAnimationFrame(look),{passive:true});document.addEventListener('pointerleave',()=>{mx=-1;look()})}
   /* hover: open one panel at a time, dim the rest */
   let openT=null;
   const open=el=>{clearTimeout(openT);cards.forEach(c=>c.classList.toggle('on',c===el));layer.classList.toggle('rl-dim',!!el&&DIM!=null&&!ph)};

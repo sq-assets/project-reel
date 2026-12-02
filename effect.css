@@ -98,3 +98,9 @@ body:not(.sqs-edit-mode-active) .rl-bot.rl-solo>.content-wrapper{visibility:hidd
 /* data-hover="title": title over the image on hover, on a pink highlight */
 .rl-htitle{position:absolute;left:50%;top:50%;z-index:3;transform:translate(-50%,-50%);width:max-content;max-width:88%;box-sizing:border-box;text-align:center;pointer-events:none;color:var(--rl-ht-color,#383838);background:var(--rl-ht-bg,#E8A6D6);padding:.35em .6em;font-family:var(--rl-ht-font,var(--heading-font-font-family,inherit));font-weight:700;font-size:var(--rl-ht-size,clamp(14px,1.4vw,22px));line-height:1.1;letter-spacing:.04em;text-transform:uppercase;opacity:0;transition:opacity .3s ease}
 .rl-frame:hover .rl-htitle,.rl-item.on .rl-htitle{opacity:1}
+/* data-hover="heart-cursor": the heart follows the mouse; phones show it on the middle image */
+.rl-cheart{position:fixed;left:0;top:0;z-index:2147483000;transform:translate(-50%,-50%) scale(.4);opacity:0;transition:transform .35s cubic-bezier(.34,1.56,.64,1),opacity .2s ease}
+.rl-cheart.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.rl-hcur .rl-heart b{white-space:normal;width:72%;text-align:center;line-height:1.1}
+.rl-hcur:not(.rl-phone) .rl-item .rl-heart{display:none}
+.rl-phone .rl-cheart{display:none}
