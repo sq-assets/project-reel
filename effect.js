@@ -135,10 +135,12 @@ document.querySelectorAll('.reel').forEach(async row=>{
     if(ph&&TOPA){const g=num(ds.mobileTop,16),t=hdb()+g;track.style.top=t.toFixed(1)+'px';sec.style.setProperty('min-height',(t+mh+capH()+g)+'px','important');sec.style.setProperty('height',(t+mh+capH()+g)+'px','important')}
     else if(TOPA){sec.style.removeProperty('min-height');sec.style.removeProperty('height')}
     /* data-mobile-align="bottom": on phones the strip sits at the bottom of the screen from the moment the page opens, and stays there while it scrolls */
-    ST=null;if(ph&&BOT){const gB=num(ds.mobileBottom,24),exH=INFO==='off'||off('mobileInfo')?0:Math.max(0,...cards.map(c=>{const x=c.querySelector('.rl-info>div');return x?x.scrollHeight+12:0})),docTop=(scene.isConnected?scene:sec).getBoundingClientRect().top+scrollY;
+    ST=null;if(ph&&BOT){const gB=num(ds.mobileBottom,24);let exH=INFO==='off'||off('mobileInfo')?0:Math.max(0,...cards.map(c=>{const x=c.querySelector('.rl-info>div');return x?x.scrollHeight+12:0})),docTop=(scene.isConnected?scene:sec).getBoundingClientRect().top+scrollY;
       const kept=stage.isConnected?stage.offsetHeight-sec.offsetHeight:0;
       /* shrink the photos if the screen can't fit them with their caption and intro */
-      {const room=innerHeight-(stage.isConnected?docTop+kept:hb())-capH()-exH-gB-16;if(room>80&&mh>room)mh=room}
+      /* photos keep their size; the intro gets whatever room is left and ends with … if it's longer */
+      {const room=innerHeight-(stage.isConnected?docTop+kept:hb())-mh-capH()-gB-16-12,ex=cards[0]&&cards[0].querySelector('.rl-ex'),lh=ex?parseFloat(getComputedStyle(ex).lineHeight)||17:17;
+        const lines=Math.max(2,Math.floor(room/lh));sec.style.setProperty('--rl-ex-lines',lines);if(exH>lines*lh+12)exH=lines*lh+12}
       const need=mh+capH()+exH+gB+16;
       ST=stage.isConnected?docTop:Math.max(hb(),Math.min(docTop,innerHeight-need));const hgt=Math.max(need,innerHeight-(stage.isConnected?docTop+kept:ST));
       ['min-height','height'].forEach(k=>sec.style.setProperty(k,hgt+'px','important'));if(stage.isConnected)sec.style.removeProperty('top');else sec.style.setProperty('top',ST+'px','important');
