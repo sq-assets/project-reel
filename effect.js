@@ -74,7 +74,7 @@ document.querySelectorAll('.reel').forEach(async row=>{
   const FS=Math.max(1,num(ds.featureSize,1.5));let HASF=false;
   const ratio=(()=>{const r=(ds.ratio||'auto').split('/').map(Number);return r.length===2&&r[0]&&r[1]?r[0]/r[1]:null})();
   const img=u=>/\.(gif|webp)$/i.test(u.split('?')[0])?u:u+'?format=1000w';
-  if(ds.heartColor)sec.style.setProperty('--rl-heart-color',ds.heartColor);if(ds.heartTextColor)sec.style.setProperty('--rl-heart-text',ds.heartTextColor);if(ds.heartSize)sec.style.setProperty('--rl-heart-size',ds.heartSize);if(ds.heartTextSize)sec.style.setProperty('--rl-heart-text-size',ds.heartTextSize);{const g=ds.heartGlow||ds.glowColor;if(g&&g!=='off')sec.style.setProperty('--rl-heart-glow',g)}if(ds.heartGlowSize)sec.style.setProperty('--rl-heart-glow-size',num(ds.heartGlowSize,14)+'px');
+  if(ds.heartColor)sec.style.setProperty('--rl-heart-color',ds.heartColor);if(ds.heartTextColor)sec.style.setProperty('--rl-heart-text',ds.heartTextColor);if(ds.heartSize)sec.style.setProperty('--rl-heart-size',ds.heartSize);if(ds.heartTextSize)sec.style.setProperty('--rl-heart-text-size',ds.heartTextSize);if(ds.hoverTitleSize)sec.style.setProperty('--rl-ht-size',ds.hoverTitleSize);if(ds.hoverTitleFont)sec.style.setProperty('--rl-ht-font','"'+ds.hoverTitleFont.replace(/["']/g,'')+'", var(--heading-font-font-family,sans-serif)');{const g=ds.heartGlow||ds.glowColor;if(g&&g!=='off')sec.style.setProperty('--rl-heart-glow',g)}if(ds.heartGlowSize)sec.style.setProperty('--rl-heart-glow-size',num(ds.heartGlowSize,14)+'px');
   /* pink glow round the image on hover, and the intro text's look */
   if(ds.imageGlow&&ds.imageGlow!=='off')sec.style.setProperty('--rl-img-glow',ds.imageGlow);if(ds.imageGlowSize)sec.style.setProperty('--rl-img-glow-size',num(ds.imageGlowSize,25)+'px');
   {const xf=(ds.excerptFont||'').replace(/["']/g,'').trim();if(xf){sec.style.setProperty('--rl-ex-font','"'+xf+'", var(--body-font-font-family,sans-serif)');if(!document.fonts.check('16px "'+xf+'"')){const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+xf.replace(/ /g,'+')+':ital,wght@0,300..800;1,300..800&display=swap';document.head.append(l)}}
@@ -98,6 +98,8 @@ document.querySelectorAll('.reel').forEach(async row=>{
     const url=LMAP[(it.title||'').trim().toLowerCase()]||it.sourceUrl||it.fullUrl;
     const fr=document.createElement(LINK?'a':'div');fr.className='rl-frame';if(LINK){fr.href=url;if(NEWTAB){fr.target='_blank';fr.rel='noopener'}}
     const im=document.createElement('img');im.alt=i<ORIG?esc(it.title):'';im.loading=i<4?'eager':'lazy';im.decoding='async';im.src=IMGS[(it.title||'').trim().toLowerCase()]||img(it.assetUrl);fr.append(im);
+    /* data-hover="title": the title shows over the image on hover, in inverted colours */
+    if(ds.hover==='title'){const t=document.createElement('span');t.className='rl-htitle';t.setAttribute('aria-hidden','true');t.textContent=esc(it.title);fr.append(t)}
     if(ds.hover==='heart'){const h=document.createElement('span');h.className='rl-heart';h.setAttribute('aria-hidden','true');h.innerHTML='<svg viewBox="0 0 100 90"><path d="M50 88C20 66 2 49 2 28 2 13 13 2 27 2c10 0 18 6 23 14C55 8 63 2 73 2c14 0 25 11 25 26 0 21-18 38-48 60z"/></svg><b></b>';h.querySelector('b').textContent=ds.heartText||ds.linkText||'Read more';if(HCORNER){el.classList.add('rl-hc');el.append(h)}else fr.append(h)}
     const fs=(it.mediaFocalPoint||{});if(fs.x!=null)im.style.objectPosition=(fs.x*100)+'% '+(fs.y*100)+'%';
     el.append(fr);

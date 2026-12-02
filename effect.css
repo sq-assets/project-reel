@@ -95,3 +95,6 @@ body:not(.sqs-edit-mode-active) .rl-phone.rl-solo>.content-wrapper{visibility:hi
 .rl-bot .rl-layer{overflow:visible;clip-path:inset(-100vh 0 -100vh 0)}
 body:not(.sqs-edit-mode-active) .rl-bot.rl-solo>.content-wrapper{visibility:hidden}
 .rl-bot:not(.rl-phone) .rl-ex{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--rl-ex-lines,3);overflow:hidden}
+/* data-hover="title": title over the image on hover, inverted against the photo */
+.rl-htitle{position:absolute;left:50%;top:50%;z-index:3;transform:translate(-50%,-50%);width:90%;text-align:center;pointer-events:none;color:#fff;mix-blend-mode:difference;font-family:var(--rl-ht-font,var(--heading-font-font-family,inherit));font-weight:700;font-size:var(--rl-ht-size,clamp(16px,2vw,30px));line-height:1;letter-spacing:.02em;text-transform:uppercase;opacity:0;transition:opacity .3s ease}
+.rl-frame:hover .rl-htitle,.rl-item.on .rl-htitle{opacity:1}
