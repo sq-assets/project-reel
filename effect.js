@@ -91,6 +91,7 @@ document.querySelectorAll('.reel').forEach(async row=>{
   if(on('keep')||on('mobileKeep'))sec.classList.add('rl-keep');
   /* data-heart-position="top-right": the heart sits on the image's top-right corner, just over the edge */
   const HCORNER=['top-right','top-left'].includes((ds.heartPosition||'').toLowerCase());if(HCORNER)sec.classList.add('rl-hc-'+ds.heartPosition.toLowerCase());
+  const DB0=(ds.position||'').toLowerCase()==='bottom';
   const LMAP={};(ds.links||'').split(',').forEach(p=>{const k=p.indexOf('=');if(k>0)LMAP[p.slice(0,k).trim().toLowerCase()]=p.slice(k+1).trim()});
   const cards=items.map((it,i)=>{
     const el=document.createElement('article');el.className='rl-item';el.dataset.t=(it.title||'').trim().toLowerCase();
@@ -128,29 +129,31 @@ document.querySelectorAll('.reel').forEach(async row=>{
   const size=()=>{
     const frames=cards.map(c=>c.querySelector('.rl-frame'));
     if(mob){cards.forEach((c,i)=>{c.style.width=c.style.marginTop=frames[i].style.height=''});return}
-    if(FIT==='block'&&!ph){const o=BLEED?host.getBoundingClientRect().left-sec.getBoundingClientRect().left:0;
+    if(FIT==='block'&&!ph&&!DB0){const o=BLEED?host.getBoundingClientRect().left-sec.getBoundingClientRect().left:0;
       layer.style.left=-o+'px';layer.style.width=(BLEED?sec.clientWidth:host.clientWidth)+'px';if(BLEED&&!ds.padding)layer.style.setProperty('--rl-pad',o+'px')}
     const VARY=on('vary'),AMT=clamp(num(ds.varyAmount,.3),0,.9),AL={top:0,center:.5,middle:.5,bottom:1}[(ds.align||'bottom').toLowerCase()];
     /* phones: the strip sits where the Code Block is in your phone layout */
     let mh=H();
-    const MA=(ds.mobileAlign||'').toLowerCase(),BOT=MA==='bottom',TOPA=MA==='top';
+    const MA=(ds.mobileAlign||'').toLowerCase(),BOT=MA==='bottom'||DB0,TOPA=MA==='top',PB=ph?BOT:DB0;
     /* data-mobile-align="top": on phones the strip sits just under the header (data-mobile-top gap) and the section shrinks to fit it */
     const hdb=()=>{if(hb())return hb();const hd=document.querySelector('#header');if(!hd)return 0;const c=getComputedStyle(hd);return /fixed|sticky/.test(c.position)?hd.getBoundingClientRect().bottom:0};
     if(ph&&TOPA){const g=num(ds.mobileTop,16),t=hdb()+g;track.style.top=t.toFixed(1)+'px';sec.style.setProperty('min-height',(t+mh+capH()+g)+'px','important');sec.style.setProperty('height',(t+mh+capH()+g)+'px','important')}
     else if(TOPA){sec.style.removeProperty('min-height');sec.style.removeProperty('height')}
     /* data-mobile-align="bottom": on phones the strip sits at the bottom of the screen from the moment the page opens, and stays there while it scrolls */
-    ST=null;if(ph&&BOT){const gB=num(ds.mobileBottom,24);let exH=INFO==='off'||off('mobileInfo')?0:Math.max(0,...cards.map(c=>{const x=c.querySelector('.rl-info>div');return x?x.scrollHeight+12:0})),docTop=(scene.isConnected?scene:sec).getBoundingClientRect().top+scrollY;
-      const kept=stage.isConnected?stage.offsetHeight-sec.offsetHeight:0;
-      /* shrink the photos if the screen can't fit them with their caption and intro */
-      /* photos keep their size; the intro gets whatever room is left and ends with … if it's longer */
-      {const room=innerHeight-(stage.isConnected?docTop+kept:hb())-mh-capH()-gB-16-12,ex=cards[0]&&cards[0].querySelector('.rl-ex'),lh=ex?parseFloat(getComputedStyle(ex).lineHeight)||17:17;
-        const lines=Math.max(2,Math.floor(room/lh));sec.style.setProperty('--rl-ex-lines',lines);if(exH>lines*lh+12)exH=lines*lh+12}
+    /* bottom of the first screen: data-position="bottom" (desktop and phones) or data-mobile-align="bottom" (phones) */
+    ST=null;if(PB){const gB=num(ph?(ds.mobileBottom??ds.bottom):ds.bottom,24),docTop=(scene.isConnected?scene:sec).getBoundingClientRect().top+scrollY,kept=stage.isConnected?stage.offsetHeight-sec.offsetHeight:0,above=stage.isConnected?docTop+kept:Math.max(hb(),0);
+      let exH=INFO==='off'||(ph&&off('mobileInfo'))?0:Math.max(0,...cards.map(c=>{const x=c.querySelector('.rl-info>div');return x?x.scrollHeight+12:0}));
+      const ex=cards[0]&&cards[0].querySelector('.rl-ex'),lh=ex?parseFloat(getComputedStyle(ex).lineHeight)||17:17,minEx=exH?Math.min(exH,2*lh+12):0;
+      /* photos only get smaller if they truly can't fit on the first screen */
+      {const fit=innerHeight-above-capH()-minEx-gB-16;if(fit>80&&mh>fit)mh=fit}
+      {const room=innerHeight-above-mh-capH()-gB-16-12,lines=Math.max(2,Math.min(ph?99:3,Math.floor(room/lh)));sec.style.setProperty('--rl-ex-lines',lines);if(exH>lines*lh+12)exH=lines*lh+12}
       const need=mh+capH()+exH+gB+16;
-      ST=stage.isConnected?docTop:Math.max(hb(),Math.min(docTop,innerHeight-need));const hgt=Math.max(need,innerHeight-(stage.isConnected?docTop+kept:ST));
+      ST=stage.isConnected?docTop:Math.max(hb(),Math.min(docTop,innerHeight-need));const hgt=Math.max(need,innerHeight-(stage.isConnected?above:ST));
       ['min-height','height'].forEach(k=>sec.style.setProperty(k,hgt+'px','important'));if(stage.isConnected)sec.style.removeProperty('top');else sec.style.setProperty('top',ST+'px','important');
       track.style.top=Math.max(0,hgt-mh-capH()-exH-gB).toFixed(1)+'px'}
     else if(BOT){['min-height','height','top'].forEach(k=>sec.style.removeProperty(k))}
-    if(ph&&TOPA){}else if(ph&&BOT){}
+    sec.classList.toggle('rl-bot',PB);
+    if(ph&&TOPA){}else if(PB){}
     else if(phBlock()){const view=Math.min(sec.clientHeight,innerHeight-hb()),bt=host.getBoundingClientRect().top-sec.getBoundingClientRect().top;
       track.style.top=Math.max(0,bt+num(ds.mobileNudge,0)).toFixed(1)+'px'}else track.style.top='';
     cards.forEach((c,i)=>{const h=c.feat?mh:mh/(HASF?FS:1)*(VARY?1-AMT*PAT[i%PAT.length]:1);
@@ -172,7 +175,7 @@ document.querySelectorAll('.reel').forEach(async row=>{
   const update=()=>{if(mob||!scene.isConnected)return;tgt=clamp(((ST??hb())-scene.getBoundingClientRect().top)/innerHeight,0,len);if(!raf)raf=requestAnimationFrame(tick)};
   const mode=()=>{
     const edit=document.body.classList.contains('sqs-edit-mode-active');const sm=isMob(),m=sm&&!MSCROLL,p=sm&&MSCROLL;
-    if(m!==mob||p!==ph){mob=m;ph=p;layer.classList.toggle('rl-inblock',FIT==='block'&&!m&&!p);(m||p||FIT==='section'?sec:host).append(layer);if(m||p){layer.style.left=layer.style.width=''}layer.classList.toggle('rl-phone',p);sec.classList.toggle('rl-phone',p);layer.classList.toggle('rl-mobile',m);sec.classList.toggle('rl-mobile',m);if(m){track.style.transform='';layer.classList.add('rl-always')}else if(INFO!=='always')layer.classList.remove('rl-always')}
+    if(m!==mob||p!==ph){mob=m;ph=p;layer.classList.toggle('rl-inblock',FIT==='block'&&!m&&!p&&!DB0);(m||p||FIT==='section'||DB0?sec:host).append(layer);if(DB0&&!m&&!p){layer.style.left=layer.style.width=''}if(m||p){layer.style.left=layer.style.width=''}layer.classList.toggle('rl-phone',p);sec.classList.toggle('rl-phone',p);layer.classList.toggle('rl-mobile',m);sec.classList.toggle('rl-mobile',m);if(m){track.style.transform='';layer.classList.add('rl-always')}else if(INFO!=='always')layer.classList.remove('rl-always')}
     const want=!edit&&!mob,keep=want&&(ph?on('mobileKeep'):on('keep'));
     /* data-keep="on" (desktop) / data-mobile-keep="on" (phones): the sections above the reel stay put too, until the images finish */
     if(!keep&&stage.isConnected){scene.before(...kept);scene.append(sec);stage.remove();kept=[]}
