@@ -125,7 +125,8 @@ document.querySelectorAll('.reel').forEach(async row=>{
     const VARY=on('vary'),AMT=clamp(num(ds.varyAmount,.3),0,.9),AL={top:0,center:.5,middle:.5,bottom:1}[(ds.align||'bottom').toLowerCase()];
     /* phones: the strip sits where the Code Block is in your phone layout */
     const mh=H();
-    if(ph&&(ds.mobileAlign||'').toLowerCase()==='bottom'){const view=Math.min(sec.clientHeight,innerHeight-hb());track.style.top=Math.max(0,view-mh-capH()-num(ds.mobileBottom,24)).toFixed(1)+'px'}
+    const BOT=(ds.mobileAlign||'').toLowerCase()==='bottom';if(ph&&BOT)sec.style.setProperty('min-height',(innerHeight-hb())+'px','important');else if(BOT)sec.style.removeProperty('min-height');
+    if(ph&&BOT){const view=innerHeight-hb();track.style.top=Math.max(0,view-mh-capH()-num(ds.mobileBottom,24)).toFixed(1)+'px'}
     else if(phBlock()){const view=Math.min(sec.clientHeight,innerHeight-hb()),bt=host.getBoundingClientRect().top-sec.getBoundingClientRect().top;
       track.style.top=Math.max(0,Math.min(bt,view-mh-capH()-16)).toFixed(1)+'px'}else track.style.top='';
     cards.forEach((c,i)=>{const h=c.feat?mh:mh/(HASF?FS:1)*(VARY?1-AMT*PAT[i%PAT.length]:1);
