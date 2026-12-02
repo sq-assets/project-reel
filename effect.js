@@ -148,7 +148,7 @@ document.querySelectorAll('.reel').forEach(async row=>{
     else if(BOT){['min-height','height','top'].forEach(k=>sec.style.removeProperty(k))}
     if(ph&&TOPA){}else if(ph&&BOT){}
     else if(phBlock()){const view=Math.min(sec.clientHeight,innerHeight-hb()),bt=host.getBoundingClientRect().top-sec.getBoundingClientRect().top;
-      track.style.top=Math.max(0,Math.min(bt,view-mh-capH()-16)).toFixed(1)+'px'}else track.style.top='';
+      track.style.top=Math.max(0,bt).toFixed(1)+'px'}else track.style.top='';
     cards.forEach((c,i)=>{const h=c.feat?mh:mh/(HASF?FS:1)*(VARY?1-AMT*PAT[i%PAT.length]:1);
       frames[i].style.height=h.toFixed(1)+'px';c.style.width=(h*(c.ar||num(ds.fallbackRatio,.8))).toFixed(1)+'px';c.style.marginTop=((mh-h)*(AL??1)).toFixed(1)+'px'});
     W=layer.clientWidth;D=Math.max(0,track.scrollWidth-W);
@@ -167,7 +167,7 @@ document.querySelectorAll('.reel').forEach(async row=>{
   const mode=()=>{
     const edit=document.body.classList.contains('sqs-edit-mode-active');const sm=isMob(),m=sm&&!MSCROLL,p=sm&&MSCROLL;
     if(m!==mob||p!==ph){mob=m;ph=p;layer.classList.toggle('rl-inblock',FIT==='block'&&!m&&!p);(m||p||FIT==='section'?sec:host).append(layer);if(m||p){layer.style.left=layer.style.width=''}layer.classList.toggle('rl-phone',p);sec.classList.toggle('rl-phone',p);layer.classList.toggle('rl-mobile',m);sec.classList.toggle('rl-mobile',m);if(m){track.style.transform='';layer.classList.add('rl-always')}else if(INFO!=='always')layer.classList.remove('rl-always')}
-    const want=!edit&&!mob,keep=want&&ph&&on('mobileKeep')&&(ds.mobileAlign||'').toLowerCase()==='bottom';
+    const want=!edit&&!mob,keep=want&&ph&&on('mobileKeep');
     /* data-mobile-keep="on": on phones the sections above the reel stay put too, until the images finish */
     if(!keep&&stage.isConnected){scene.before(...kept);scene.append(sec);stage.remove();kept=[]}
     if(!want&&scene.isConnected){scene.replaceWith(sec)}

@@ -141,3 +141,4 @@ When someone clicks a reel image that links to one of those pages, the page open
 - Phones: the image in the middle of the screen shows its intro, centred and full width (`data-mobile-excerpt-size="14px"`; photos keep their size and a long intro ends with …, `data-mobile-info="off"` to hide); `data-mobile-keep="on"` (with bottom align) holds the sections above the reel in place until the images finish
 - `data-cutout="on"` no grey box behind transparent images (laptop cut-outs) and the hover glow follows their shape
 - `data-images="one page website=/s/laptop.webp"` use an uploaded file for that title instead of the post thumbnail; thumbnails become stills on upload, files keep animated WebPs moving
+- Phones, simplest: leave out `data-mobile-align` and the strip sits exactly where the Code Block is in your mobile layout, at the block's height. `data-mobile-keep="on"` works with this too.
