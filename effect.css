@@ -72,3 +72,4 @@ body:not(.sqs-edit-mode-active) .rl-phone.rl-solo>.content-wrapper{visibility:hi
 /* data-mobile-keep: the sections above the reel hold with it on phones */
 .rl-scene>.rl-stage{position:sticky;top:0}
 .rl-stage>.page-section{position:relative!important;top:auto!important}
+.rl-phone .rl-info{width:auto}
