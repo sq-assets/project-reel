@@ -104,3 +104,9 @@ body:not(.sqs-edit-mode-active) .rl-bot.rl-solo>.content-wrapper{visibility:hidd
 .rl-hcur .rl-heart b{white-space:normal;width:72%;text-align:center;line-height:1.1}
 .rl-hcur:not(.rl-phone) .rl-item .rl-heart{display:none}
 .rl-phone .rl-cheart{display:none}
+/* data-reveal="heart": headline section underneath, reel on top seen through a growing heart */
+.rl-stage.rl-reveal{height:100vh;overflow:hidden;display:flex;flex-direction:column}
+.rl-stage.rl-reveal>.page-section:not(.rl-on){flex:1 0 auto;min-height:100vh}
+.rl-stage.rl-reveal>.rl-on{position:absolute!important;inset:0;z-index:5;height:100vh!important;min-height:0!important}
+.rl-rvglow{position:absolute;z-index:6;pointer-events:none;display:none}
+.rl-rvglow svg{display:block;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--g,#ED6A5E);stroke-width:1.2;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 14px var(--g,#ED6A5E)) drop-shadow(0 0 5px var(--g,#ED6A5E))}
