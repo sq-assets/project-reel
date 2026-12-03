@@ -196,7 +196,9 @@ document.querySelectorAll('.reel').forEach(async row=>{
   let hgl=null;
   const reveal=p=>{if(!stage.classList.contains('rl-reveal')){sec.style.webkitMaskImage=sec.style.maskImage='';hgl&&(hgl.style.display='none');return}
     if(!hgl){hgl=document.createElement('div');hgl.className='rl-rvglow';hgl.innerHTML='<svg viewBox="0 0 100 90" preserveAspectRatio="none"><path d="M50 88C20 66 2 49 2 28 2 13 13 2 27 2c10 0 18 6 23 14C55 8 63 2 73 2c14 0 25 11 25 26 0 21-18 38-48 60z"/></svg>';{const gc=ds.revealGlow||ds.heartGlow;if(gc)hgl.style.setProperty('--g',gc)}if(ds.revealGlowSize)hgl.style.setProperty('--gs',num(ds.revealGlowSize,14)+'px');stage.append(hgl)}
-    const W=innerWidth,Hh=innerHeight,cx=W/2,cy=Hh*num(ds.revealY,62)/100,s0=num(ds.revealSize,ph?150:220),far=Math.max(Math.hypot(cx,cy),Math.hypot(W-cx,cy),Math.hypot(cx,Hh-cy),Math.hypot(W-cx,Hh-cy))*3.2;
+    /* the heart starts where the Code Block is, at its size (drag and size the block in the editor); data-reveal-y / data-reveal-size override */
+    const br=(!ds.revealY&&host&&host!==sec&&host.getBoundingClientRect().width>0)?host.getBoundingClientRect():null;
+    const W=innerWidth,Hh=innerHeight,cx=br?br.left+br.width/2:W/2,cy=br?br.top+br.height/2:Hh*num(ds.revealY,62)/100,s0=ds.revealSize?num(ds.revealSize,220):br?Math.max(60,Math.min(br.width,br.height/.9)):(ph?150:220),far=Math.max(Math.hypot(cx,cy),Math.hypot(W-cx,cy),Math.hypot(cx,Hh-cy),Math.hypot(W-cx,Hh-cy))*3.2;
     const k=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,sz=s0+(far-s0)*k,h=sz*.9,y=cy-h*.46;
     if(p>=1){sec.style.webkitMaskImage=sec.style.maskImage='none';hgl.style.display='none';return}
     sec.style.webkitMaskImage=sec.style.maskImage=HEART;sec.style.webkitMaskRepeat=sec.style.maskRepeat='no-repeat';
