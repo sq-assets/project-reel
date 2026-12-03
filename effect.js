@@ -168,7 +168,7 @@ document.querySelectorAll('.reel').forEach(async row=>{
       {const fit=innerHeight-above-capH()-minEx-gB-16;if(fit>80&&mh>fit)mh=fit}
       {const room=innerHeight-above-mh-capH()-gB-16-12,lines=Math.max(2,Math.min(ph?99:3,Math.floor(room/lh)));sec.style.setProperty('--rl-ex-lines',lines);if(exH>lines*lh+12)exH=lines*lh+12}
       const need=mh+capH()+exH+gB+16;
-      ST=stage.isConnected?docTop:Math.max(hb(),Math.min(docTop,innerHeight-need));const hgt=Math.max(need,innerHeight-(stage.isConnected?above:ST));
+      const FILL=ph&&ds.mobileFill!=null&&ds.mobileFill!=='off';sec.classList.toggle('rl-fill',FILL);ST=stage.isConnected?docTop:FILL?hb():Math.max(hb(),Math.min(docTop,innerHeight-need));const hgt=Math.max(need,innerHeight-(stage.isConnected?above:ST));
       ['min-height','height'].forEach(k=>sec.style.setProperty(k,hgt+'px','important'));if(stage.isConnected)sec.style.removeProperty('top');else sec.style.setProperty('top',ST+'px','important');
       track.style.top=Math.max(0,hgt-mh-capH()-exH-gB).toFixed(1)+'px'}
     else if(BOT){['min-height','height','top'].forEach(k=>sec.style.removeProperty(k))}
