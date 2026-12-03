@@ -31,9 +31,10 @@
   else{host=first;first.classList.add('sh-sec');if(ds.shift==='on')first.classList.add('sh-'+SIDE);first.prepend(stick)}
   const hd=document.querySelector('#header');
   if(fromReel){const b=document.createElement('a');b.className='sh-back';b.href='/';b.textContent='← Back';b.addEventListener('click',e=>{e.preventDefault();history.back()});document.body.append(b)}
-  const t=()=>document.documentElement.style.setProperty('--sh-top',((hd?hd.getBoundingClientRect().bottom:0)+16)+'px');t();addEventListener('resize',t);
+  /* the title bar's height, measured once (the title may scroll away, so don't follow its moving edge) */let HH=0;const hh=()=>{HH=hd?Math.max(0,hd.getBoundingClientRect().bottom+(getComputedStyle(hd).position==='fixed'?0:scrollY)):0};hh();
+  const t=()=>{hh();document.documentElement.style.setProperty('--sh-top',(HH+16)+'px')};t();addEventListener('resize',t);
   const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
-  const paint=()=>{const W=innerWidth,H=innerHeight,top=(hd?hd.getBoundingClientRect().bottom:0)+GAP;
+  const paint=()=>{const W=innerWidth,H=innerHeight,top=HH+GAP;
     if(W<768&&!wrapped){box.style.cssText='left:0;top:0;width:100%;height:100%;border-radius:0';return}
     const span=wrapped?host.offsetHeight-H:H,p=ease(Math.min(1,Math.max(0,-host.getBoundingClientRect().top/span)));
     let L1,T1,W1,H1;
