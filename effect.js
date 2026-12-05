@@ -120,7 +120,7 @@ document.querySelectorAll('.reel').forEach(async row=>{
       if(LINK&&!off('more')){const a=document.createElement('a');a.className='rl-more';a.href=url;a.textContent=ds.linkText||'View project';if(NEWTAB){a.target='_blank';a.rel='noopener'}inner.append(a)}
       box.append(inner);el.append(box)}
     /* data-feature="meet bea": that image always shows at full height in its own shape (data-feature-ratio, 3/4) */
-    if(FEAT.includes((it.title||'').trim().toLowerCase())){el.feat=1;HASF=true;el.classList.add('rl-feat')}
+    if(FEAT.includes((it.title||'').trim().toLowerCase())){el.feat=1;HASF=true;el.classList.add('rl-feat')}{const t=(it.title||'').trim().toLowerCase();(ds.sizes||'').split(',').forEach(x=>{const m=x.split('=');if(m[1]&&m[0].trim()&&t.startsWith(m[0].trim().toLowerCase()))el.sz=+m[1]})}
     el.ar=el.feat?FR:ratio;if(!el.ar)im.addEventListener('load',()=>{if(im.naturalWidth){el.ar=im.naturalWidth/im.naturalHeight;size()}},{once:true});
     if(LINK&&isPost(it,url)){let pf=0;
       el.addEventListener('pointerenter',()=>{if(pf)return;pf=1;const l=document.createElement('link');l.rel='prefetch';l.href=url;document.head.append(l)});
@@ -179,7 +179,7 @@ document.querySelectorAll('.reel').forEach(async row=>{
     if(ph&&TOPA){}else if(PB){}
     else if(phBlock()){const view=Math.min(sec.clientHeight,__rlVH()-hb()),bt=host.getBoundingClientRect().top-sec.getBoundingClientRect().top;
       track.style.top=Math.max(0,bt+num(ds.mobileNudge,0)).toFixed(1)+'px'}else track.style.top='';
-    cards.forEach((c,i)=>{const h=c.feat?mh:mh/(HASF?FS:1)*(VARY?1-AMT*PAT[i%PAT.length]:1);
+    cards.forEach((c,i)=>{const h=c.feat?mh:Math.min(mh,mh/(HASF?FS:1)*(VARY?1-AMT*PAT[i%PAT.length]:1)*(c.sz||1));
       frames[i].style.height=h.toFixed(1)+'px';c.style.width=(h*(c.ar||num(ds.fallbackRatio,.8))).toFixed(1)+'px';c.style.marginTop=((mh-h)*(AL??1)).toFixed(1)+'px'});
     W=layer.clientWidth;D=Math.max(0,track.scrollWidth-W);
     /* data-mobile-start="meet bea": on phones the strip starts with that image in the middle */
