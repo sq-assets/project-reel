@@ -1,3 +1,5 @@
+/* phones: keep the screen height steady while the browser bar shows/hides, so the reel doesn't resize mid-scroll */
+var __rlVH=(()=>{let w=innerWidth,h=innerHeight;const touch=matchMedia('(hover:none)').matches;return()=>{if(!touch||innerWidth!==w){w=innerWidth;h=innerHeight}return h}})();
 /* Project Reel by Kill Vanilla Studio: https://github.com/sq-assets/project-reel */
 document.querySelectorAll('.reel').forEach(async row=>{
   const SMOOTH=.12;
@@ -31,7 +33,7 @@ document.querySelectorAll('.reel').forEach(async row=>{
     if(FILL)try{sessionStorage.setItem('rl-arrive-fill',JSON.stringify({url:new URL(url,location.href).pathname,c:FILL,t:Date.now()}))}catch(e){}
     if(!FILL)try{sessionStorage.setItem('rl-arrive',JSON.stringify({url:new URL(url,location.href).pathname,src:big,pos:im.style.objectPosition||'50% 50%',t:Date.now()}))}catch(e){}
     /* data-open="heart": a heart-shaped window grows out from the middle of the image until it fills the screen */
-    if(HEARTOPEN){const cx=r.left+r.width/2,cy=r.top+r.height/2,s0=num(ds.heartSize,120),far=Math.max(Math.hypot(cx,cy),Math.hypot(innerWidth-cx,cy),Math.hypot(cx,innerHeight-cy),Math.hypot(innerWidth-cx,innerHeight-cy)),s1=far*3.2;
+    if(HEARTOPEN){const cx=r.left+r.width/2,cy=r.top+r.height/2,s0=num(ds.heartSize,120),far=Math.max(Math.hypot(cx,cy),Math.hypot(innerWidth-cx,cy),Math.hypot(cx,__rlVH()-cy),Math.hypot(innerWidth-cx,__rlVH()-cy)),s1=far*3.2;
       const g=document.createElement('div'),gi=new Image();g.className='rl-hgrow';if(FILL){g.style.background=FILL}else{gi.src=im.currentSrc||im.src;gi.style.objectPosition=im.style.objectPosition;g.append(gi)}
       g.style.cssText=(FILL?'background:'+FILL+';':'')+'-webkit-mask-image:'+HEART+';mask-image:'+HEART+';-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat';document.body.append(g);
       /* glowing heart edge (data-heart-glow, data-heart-glow-size), like the reviews heart */
@@ -45,7 +47,7 @@ document.querySelectorAll('.reel').forEach(async row=>{
     const g=document.createElement('div'),gi=new Image();g.className='rl-grow';gi.src=im.currentSrc||im.src;gi.style.objectPosition=im.style.objectPosition;g.append(gi);
     g.style.cssText='top:'+r.top+'px;left:'+r.left+'px;width:'+r.width+'px;height:'+r.height+'px;border-radius:'+getComputedStyle(fr).borderRadius+';--rl-gms:'+GMS+'ms';
     document.body.append(g);const pre=new Image();pre.onload=()=>{gi.src=big};pre.src=big;
-    requestAnimationFrame(()=>requestAnimationFrame(()=>{g.style.top=g.style.left='0px';g.style.width=innerWidth+'px';g.style.height=innerHeight+'px';g.style.borderRadius='0px'}));
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{g.style.top=g.style.left='0px';g.style.width=innerWidth+'px';g.style.height=__rlVH()+'px';g.style.borderRadius='0px'}));
     let done=0;const go=()=>{if(!done){done=1;location.href=url}};
     g.addEventListener('transitionend',e=>{if(e.propertyName==='height')go()});setTimeout(go,GMS+400)};
   /* page-to-page crossfade (Chrome/Safari): the full-screen image stays on screen while the post loads */
@@ -69,12 +71,12 @@ document.querySelectorAll('.reel').forEach(async row=>{
   const capH=()=>Math.max(0,...[...track.querySelectorAll('.rl-cap')].map(c=>c.offsetHeight+parseFloat(getComputedStyle(c).marginTop)));
   const phBlock=()=>ph&&FIT==='block'&&!ds.yMobile&&host.getBoundingClientRect().height>0;
   const H=()=>{if(ph){const hm=String(ds.heightMobile||'').trim();
-      const minH=num(ds.minHeightMobile,42)*innerHeight/100;
+      const minH=num(ds.minHeightMobile,42)*__rlVH()/100;
       if(phBlock()&&(!hm||hm==='fill'))return Math.max(minH,host.clientHeight-capH());
-      return /px$/.test(hm)?parseFloat(hm):num(hm,50)*innerHeight/100}
+      return /px$/.test(hm)?parseFloat(hm):num(hm,50)*__rlVH()/100}
     const hv=String(ds.height||'').trim();
     if(FIT==='block'&&(!hv||hv==='fill'))return Math.max(60,host.clientHeight-capH());
-    return /px$/.test(hv)?parseFloat(hv):num(hv,48)*innerHeight/100};
+    return /px$/.test(hv)?parseFloat(hv):num(hv,48)*__rlVH()/100};
   const FEAT=(ds.feature||'').split(',').map(t=>t.trim().toLowerCase()).filter(Boolean),FR=(()=>{const r=(ds.featureRatio||'3/4').split('/').map(Number);return r[0]&&r[1]?r[0]/r[1]:.75})();
   const FS=Math.max(1,num(ds.featureSize,1.5));let HASF=false;
   const ratio=(()=>{const r=(ds.ratio||'auto').split('/').map(Number);return r.length===2&&r[0]&&r[1]?r[0]/r[1]:null})();
@@ -166,26 +168,26 @@ document.querySelectorAll('.reel').forEach(async row=>{
       let exH=INFO==='off'||(ph&&off('mobileInfo'))?0:Math.max(0,...cards.map(c=>{const x=c.querySelector('.rl-info>div');return x?x.scrollHeight+12:0}));
       const ex=cards[0]&&cards[0].querySelector('.rl-ex'),lh=ex?parseFloat(getComputedStyle(ex).lineHeight)||17:17,minEx=exH?Math.min(exH,2*lh+12):0;
       /* photos only get smaller if they truly can't fit on the first screen */
-      {const fit=innerHeight-above-capH()-minEx-gB-16;if(fit>80&&mh>fit)mh=fit}
-      {const room=innerHeight-above-mh-capH()-gB-16-12,lines=Math.max(2,Math.min(ph?99:3,Math.floor(room/lh)));sec.style.setProperty('--rl-ex-lines',lines);if(exH>lines*lh+12)exH=lines*lh+12}
+      {const fit=__rlVH()-above-capH()-minEx-gB-16;if(fit>80&&mh>fit)mh=fit}
+      {const room=__rlVH()-above-mh-capH()-gB-16-12,lines=Math.max(2,Math.min(ph?99:3,Math.floor(room/lh)));sec.style.setProperty('--rl-ex-lines',lines);if(exH>lines*lh+12)exH=lines*lh+12}
       const need=mh+capH()+exH+gB+16;
-      const FILL=ph&&ds.mobileFill!=null&&ds.mobileFill!=='off';sec.classList.toggle('rl-fill',FILL);ST=stage.isConnected?docTop:FILL?hb():Math.max(hb(),Math.min(docTop,innerHeight-need));const hgt=Math.max(need,innerHeight-(stage.isConnected?above:ST));
+      const FILL=ph&&ds.mobileFill!=null&&ds.mobileFill!=='off';sec.classList.toggle('rl-fill',FILL);ST=stage.isConnected?docTop:FILL?hb():Math.max(hb(),Math.min(docTop,__rlVH()-need));const hgt=Math.max(need,__rlVH()-(stage.isConnected?above:ST));
       ['min-height','height'].forEach(k=>sec.style.setProperty(k,hgt+'px','important'));if(stage.isConnected)sec.style.removeProperty('top');else sec.style.setProperty('top',ST+'px','important');
       track.style.top=Math.max(0,hgt-mh-capH()-exH-gB).toFixed(1)+'px'}
     else if(BOT){['min-height','height','top'].forEach(k=>sec.style.removeProperty(k))}
     sec.classList.toggle('rl-bot',PB);
     if(ph&&TOPA){}else if(PB){}
-    else if(phBlock()){const view=Math.min(sec.clientHeight,innerHeight-hb()),bt=host.getBoundingClientRect().top-sec.getBoundingClientRect().top;
+    else if(phBlock()){const view=Math.min(sec.clientHeight,__rlVH()-hb()),bt=host.getBoundingClientRect().top-sec.getBoundingClientRect().top;
       track.style.top=Math.max(0,bt+num(ds.mobileNudge,0)).toFixed(1)+'px'}else track.style.top='';
     cards.forEach((c,i)=>{const h=c.feat?mh:mh/(HASF?FS:1)*(VARY?1-AMT*PAT[i%PAT.length]:1);
       frames[i].style.height=h.toFixed(1)+'px';c.style.width=(h*(c.ar||num(ds.fallbackRatio,.8))).toFixed(1)+'px';c.style.marginTop=((mh-h)*(AL??1)).toFixed(1)+'px'});
     W=layer.clientWidth;D=Math.max(0,track.scrollWidth-W);
     /* data-mobile-start="meet bea": on phones the strip starts with that image in the middle */
     O=0;if(ph&&ds.mobileStart){const k=ds.mobileStart.trim().toLowerCase(),c=cards.find(c=>(c.dataset.t||'')===k);if(c)O=clamp(c.offsetLeft+c.offsetWidth/2-W/2,0,D)}
-    len=(D-O)/(innerHeight*num(ds.speed,1));
+    len=(D-O)/(__rlVH()*num(ds.speed,1));
     /* held stage: sticks at the top, or (if taller than the screen) with its bottom on the screen's bottom */
-    if(stage.isConnected){const st=Math.min(0,innerHeight-stage.offsetHeight);stage.style.top=st+'px';if(ST==null)ST=st}else{stage.style.top=''}
-    if(scene.isConnected)scene.style.height=((stage.isConnected?stage:sec).getBoundingClientRect().height+innerHeight*len+(stage.classList.contains('rl-reveal')?innerHeight*REV:0)+innerHeight*num(ds.hold,.3))+'px';
+    if(stage.isConnected){const st=Math.min(0,__rlVH()-stage.offsetHeight);stage.style.top=st+'px';if(ST==null)ST=st}else{stage.style.top=''}
+    if(scene.isConnected)scene.style.height=((stage.isConnected?stage:sec).getBoundingClientRect().height+__rlVH()*len+(stage.classList.contains('rl-reveal')?__rlVH()*REV:0)+__rlVH()*num(ds.hold,.3))+'px';
     update();paint()};
   let mid=null;
   const paint=()=>{if(mob)return;const p=len?clamp(cur/len):0;track.style.transform='translateX('+(-(O+(D-O)*p)).toFixed(1)+'px)';
@@ -199,13 +201,13 @@ document.querySelectorAll('.reel').forEach(async row=>{
     if(!hgl){hgl=document.createElement('div');hgl.className='rl-rvglow';hgl.innerHTML='<svg viewBox="0 0 100 90" preserveAspectRatio="none"><path d="M50 88C20 66 2 49 2 28 2 13 13 2 27 2c10 0 18 6 23 14C55 8 63 2 73 2c14 0 25 11 25 26 0 21-18 38-48 60z"/></svg>';{const gc=ds.revealGlow||ds.heartGlow;if(gc)hgl.style.setProperty('--g',gc)}if(ds.revealGlowSize)hgl.style.setProperty('--gs',num(ds.revealGlowSize,14)+'px');stage.append(hgl)}
     /* the heart starts where the Code Block is, at its size (drag and size the block in the editor); data-reveal-y / data-reveal-size override */
     const br=(!ds.revealY&&host&&host!==sec&&host.getBoundingClientRect().width>0)?host.getBoundingClientRect():null;
-    const W=innerWidth,Hh=innerHeight,cx=br?br.left+br.width/2:W/2,cy=br?br.top+br.height/2:Hh*num(ds.revealY,62)/100,s0=ds.revealSize?num(ds.revealSize,220):br?Math.max(60,Math.min(br.width,br.height/.9)):(ph?150:220),far=Math.max(Math.hypot(cx,cy),Math.hypot(W-cx,cy),Math.hypot(cx,Hh-cy),Math.hypot(W-cx,Hh-cy))*3.2;
+    const W=innerWidth,Hh=__rlVH(),cx=br?br.left+br.width/2:W/2,cy=br?br.top+br.height/2:Hh*num(ds.revealY,62)/100,s0=ds.revealSize?num(ds.revealSize,220):br?Math.max(60,Math.min(br.width,br.height/.9)):(ph?150:220),far=Math.max(Math.hypot(cx,cy),Math.hypot(W-cx,cy),Math.hypot(cx,Hh-cy),Math.hypot(W-cx,Hh-cy))*3.2;
     const k=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,sz=s0+(far-s0)*k,h=sz*.9,y=cy-h*.46;
     if(p>=1){sec.style.webkitMaskImage=sec.style.maskImage='none';hgl.style.display='none';return}
     sec.style.webkitMaskImage=sec.style.maskImage=HEART;sec.style.webkitMaskRepeat=sec.style.maskRepeat='no-repeat';
     sec.style.webkitMaskSize=sec.style.maskSize=sz+'px '+h+'px';sec.style.webkitMaskPosition=sec.style.maskPosition=(cx-sz/2)+'px '+y+'px';
     hgl.style.display='block';hgl.style.cssText+=';left:'+(cx-sz/2)+'px;top:'+y+'px;width:'+sz+'px;height:'+h+'px;opacity:'+(p>.8?(1-p)/.2:1)};
-  const update=()=>{if(mob||!scene.isConnected)return;const t=((ST??hb())-scene.getBoundingClientRect().top)/innerHeight;
+  const update=()=>{if(mob||!scene.isConnected)return;const t=((ST??hb())-scene.getBoundingClientRect().top)/__rlVH();
     if(stage.classList.contains('rl-reveal')){reveal(clamp(t/REV));tgt=clamp(t-REV,0,len)}else{reveal(1);tgt=clamp(t,0,len)}
     if(!raf)raf=requestAnimationFrame(tick)};
   const mode=()=>{
