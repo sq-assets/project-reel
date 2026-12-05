@@ -28,6 +28,7 @@ document.querySelectorAll('.reel').forEach(async row=>{
     const r=fr.getBoundingClientRect(),big=IMGS[(it.title||'').trim().toLowerCase()]||it.assetUrl.split('?')[0]+'?format=2500w';
     /* data-heart-photo="meet bea" + data-heart-fill="#E8A6D6": only those titles show their photo in the heart; the rest open in a solid-colour heart */
     const tl=(it.title||'').trim().toLowerCase(),PH=(ds.heartPhoto||'').split(',').map(x=>x.trim().toLowerCase()).filter(Boolean),FILL=HEARTOPEN&&PH.length&&!PH.includes(tl)?(ds.heartFill||'#E8A6D6'):'';
+    if(FILL)try{sessionStorage.setItem('rl-arrive-fill',JSON.stringify({url:new URL(url,location.href).pathname,c:FILL,t:Date.now()}))}catch(e){}
     if(!FILL)try{sessionStorage.setItem('rl-arrive',JSON.stringify({url:new URL(url,location.href).pathname,src:big,pos:im.style.objectPosition||'50% 50%',t:Date.now()}))}catch(e){}
     /* data-open="heart": a heart-shaped window grows out from the middle of the image until it fills the screen */
     if(HEARTOPEN){const cx=r.left+r.width/2,cy=r.top+r.height/2,s0=num(ds.heartSize,120),far=Math.max(Math.hypot(cx,cy),Math.hypot(innerWidth-cx,cy),Math.hypot(cx,innerHeight-cy),Math.hypot(innerWidth-cx,innerHeight-cy)),s1=far*3.2;
