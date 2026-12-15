@@ -16,6 +16,7 @@
     '.rlh-back-wrap{position:fixed;z-index:100001}.rlh-back{display:inline-flex;align-items:center;gap:.5em;padding:0;text-decoration:none!important;transition:opacity .25s ease,color .25s ease}'+
     '.rlh-back:hover{opacity:.6}.rlh-back[style*="--rlh-hover"]:hover{opacity:1;color:var(--rlh-hover)!important}.rlh-blend{mix-blend-mode:difference;color:#fff!important}'+
     '.rlh-top-left{top:var(--rlh-o);left:var(--rlh-x)}.rlh-top-right{top:var(--rlh-o);right:var(--rlh-x)}.rlh-bottom-left{bottom:24px;left:var(--rlh-x)}.rlh-bottom-right{bottom:24px;right:var(--rlh-x)}'+
+    '.rlh-btn{text-decoration:none!important;transition:opacity .25s ease}.rlh-btn:hover{opacity:.75}'+
     '.rlh-pill{padding:.55em 1.3em;border:1px solid var(--rlh-bc,currentColor);border-radius:999px;background:var(--rlh-bg,transparent);line-height:1!important}'+
     'body.sqs-edit-mode-active .rlh-back-wrap{display:none}';
   document.head.append(st);
@@ -41,8 +42,14 @@
       w.className='rlh-back-wrap rlh-'+pos;a.className='rlh-back'+(ds.backBlend==='on'?' rlh-blend':'');a.href=url;
       a.textContent=(ds.backArrow==='off'?'':'\u2190 ')+(ds.backText||'Back');w.append(a);document.body.append(w);
       const navA=()=>document.querySelector('#header .header-display-desktop .header-nav-item a')||document.querySelector('#header .header-nav-item a');
-      const sty=ds.backStyle||'nav',pill=sty==='pill';if(pill){a.classList.add('rlh-pill');if(ds.backBg)a.style.setProperty('--rlh-bg',ds.backBg);if(ds.backBorder)a.style.setProperty('--rlh-bc',ds.backBorder)}
-      const look=()=>{const n=navA();if(n&&sty!=='none'){const cs=getComputedStyle(n);
+      const sty=ds.backStyle||'nav',btn=sty==='button',pill=sty==='pill'||btn;
+      if(btn)a.classList.add('rlh-btn');else if(pill){a.classList.add('rlh-pill');if(ds.backBg)a.style.setProperty('--rlh-bg',ds.backBg);if(ds.backBorder)a.style.setProperty('--rlh-bc',ds.backBorder)}
+      const copyBtn=()=>{const host=document.querySelector('.page-section .content-wrapper')||document.querySelector('.page-section')||document.body,t=document.createElement('div');
+          t.style.cssText='position:absolute;left:-9999px;top:0;visibility:hidden';
+          t.innerHTML='<div class="sqs-block button-block sqs-block-button"><div class="sqs-block-content"><div class="sqs-block-button-container"><a href="#" class="sqs-block-button-element--'+(ds.backButtonSize||'small')+' sqs-button-element--'+(ds.backButton||'primary')+' sqs-block-button-element">Back</a></div></div></div>';
+          host.append(t);const cs=getComputedStyle(t.querySelector('a'));
+          ['fontFamily','fontSize','fontWeight','fontStyle','letterSpacing','textTransform','lineHeight','paddingTop','paddingRight','paddingBottom','paddingLeft','borderTopWidth','borderRightWidth','borderBottomWidth','borderLeftWidth','borderStyle','borderColor','borderRadius','backgroundColor','color','boxShadow'].forEach(k=>a.style[k]=cs[k]);t.remove()};
+      const look=()=>{if(btn)copyBtn();const n=navA();if(n&&sty!=='none'&&!btn){const cs=getComputedStyle(n);
           ['fontFamily','fontSize','fontWeight','fontStyle','letterSpacing','textTransform'].concat(pill?[]:['lineHeight','color']).forEach(k=>a.style[k]=cs[k])}
         if(ds.backFont)a.style.fontFamily=ds.backFont;if(ds.backFontSize)a.style.fontSize=/^[\d.]+$/.test(ds.backFontSize)?ds.backFontSize+'px':ds.backFontSize;
         if(ds.backColor)a.style.color=ds.backColor;if(ds.backLetterSpacing)a.style.letterSpacing=ds.backLetterSpacing;
